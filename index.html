@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schwebung, Beugung, Doppler</title>
+<meta name="claude:search" content="Interaktives Übungsblatt zu Wellen mit drei Seiten: Schwebung zweier Schwingungen mit Hüllkurve, Zeigerdiagramm und Ton zum Anhören; Beugung am Einzel- und Doppelspalt in einer Wellenwanne von oben mit Gangunterschied und Intensitätsverteilung; Dopplereffekt mit Krankenwagen, Radler und Fledermaus-Echo. Schieberegler, Animation, Messwerte und Fragen zum Ausprobieren, wie ein Physik-Simulator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Interaktiv: Schwebung zweier Töne, Beugung am Einzel- und Doppelspalt und der Dopplereffekt mit Krankenwagen, Radler und Fledermaus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<script async src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+/* Same lab bench as Übung 10 to 12: animation on the left and sticky, instrument panel on the right; stacked on phones.
+   VOICE: a calm physics bench. IDEA: an oscilloscope, a ripple tank and a street, one per page.
+   PICTURE: the running experiment, large. COLOUR: violet accent, slide colours for the waves (blue, orange, green).
+   TYPE: Atkinson Hyperlegible for text, STIX Two for symbols. LAYOUT: picture left, controls right; stacked below 960px. */
+:root {
+  --bg: #F6F5F9; --surface: #FFFFFF; --ink: #1C1928; --muted: #5F5A70; --line: #DFDBE8;
+  --accent: #5A3DC8; --accent-ink: #FFFFFF; --accent-soft: #EEE9FC; --focus: #5A3DC8;
+  --scrim: rgba(246, 245, 249, 0.86); --qr-bg: #FFFFFF; --qr-ink: #000000;
+
+  --floor: #EFEDF3; --grid: #E2DEEA; --grid2: #CBC5D8; --mark: #3A3550;
+  --halo: rgba(255, 255, 255, 0.9); --shadow: rgba(70, 45, 30, 0.28);
+  --block: #9C9AA6; --blockedge: #6F6D7A; --spring: #2F9E44; --equi: #A9A2BC;
+  --ffield: #E0102A; --pos: #13865A; --neg: #E06A00;
+  --ekin: #E06A00; --epot: #2335E6; --heat: #C2255C;
+  --cx: #5A3DC8; --cv: #1E9E95; --ca: #C2255C; --cF: #E8772E;
+  --drv: #0B7FAB; --phs: #C2255C; --fluid: #3D8FD1;
+  --k1: #2F9E44; --k2: #E8772E; --k3: #2335E6;
+  --w1: #2F5BD8; --w2: #C2255C;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121019; --surface: #1C1926; --ink: #EDEAF5; --muted: #A39DB5; --line: #2E2A3B;
+    --accent: #A08BFF; --accent-ink: #120F1C; --accent-soft: #241E3A; --focus: #A08BFF;
+    --scrim: rgba(18, 16, 25, 0.86);
+    --floor: #17141F; --grid: #231F2C; --grid2: #3A3448; --mark: #D6D1E6;
+    --halo: rgba(18, 16, 25, 0.85); --shadow: rgba(0, 0, 0, 0.55);
+    --block: #8B8996; --blockedge: #C2C0CA; --spring: #5FD07A; --equi: #6B6480;
+    --ffield: #FF5468; --pos: #3FCB8C; --neg: #FF9A3D;
+    --ekin: #FF9A3D; --epot: #7F8CFF; --heat: #FF6FA2;
+    --cx: #A890FF; --cv: #3CC9BE; --ca: #FF6FA2; --cF: #FF9A3D;
+    --drv: #4CC3F0; --phs: #FF6FA2; --fluid: #4F9FE0;
+    --k1: #5FD07A; --k2: #FF9A3D; --k3: #7F8CFF;
+    --w1: #7F9CFF; --w2: #FF6FA2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121019; --surface: #1C1926; --ink: #EDEAF5; --muted: #A39DB5; --line: #2E2A3B;
+  --accent: #A08BFF; --accent-ink: #120F1C; --accent-soft: #241E3A; --focus: #A08BFF;
+  --scrim: rgba(18, 16, 25, 0.86);
+  --floor: #17141F; --grid: #231F2C; --grid2: #3A3448; --mark: #D6D1E6;
+  --halo: rgba(18, 16, 25, 0.85); --shadow: rgba(0, 0, 0, 0.55);
+  --block: #8B8996; --blockedge: #C2C0CA; --spring: #5FD07A; --equi: #6B6480;
+  --ffield: #FF5468; --pos: #3FCB8C; --neg: #FF9A3D;
+  --ekin: #FF9A3D; --epot: #7F8CFF; --heat: #FF6FA2;
+  --cx: #A890FF; --cv: #3CC9BE; --ca: #FF6FA2; --cF: #FF9A3D;
+  --drv: #4CC3F0; --phs: #FF6FA2; --fluid: #4F9FE0;
+  --k1: #5FD07A; --k2: #FF9A3D; --k3: #7F8CFF;
+  --w1: #7F9CFF; --w2: #FF6FA2;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 40px; -webkit-text-size-adjust: 100%;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 20; }
+.app { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; }
+.app > *, .layout > * { min-width: 0; }
+
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.titles { min-width: 0; display: grid; gap: 4px; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 5.2vw, 44px); line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--muted); max-width: 66ch; }
+
+/* page navigation: one page per topic of the lecture */
+.pages { display: flex; flex-wrap: wrap; gap: 6px; }
+.pages a { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px 0 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 700; }
+.pages .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-size: 15px; }
+.pages a[aria-current="page"] { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+.pages a[aria-current="page"] .n { background: var(--accent-ink); color: var(--accent); }
+.pages a:not([aria-current="page"]):hover { border-color: var(--accent); }
+.pages a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.layout { display: grid; gap: 22px; }
+@media (min-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1.4fr) minmax(330px, 1fr); align-items: start; }
+}
+.stage { min-width: 0; display: grid; gap: 10px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--bg); padding-bottom: 10px; align-self: start; }
+@media (min-width: 960px) { .stage { top: calc(env(safe-area-inset-top, 0px) + 12px); padding-bottom: 0; } }
+@media (max-width: 959px) { .stage { box-shadow: 0 10px 12px -12px var(--shadow); margin-inline: -4px; padding-inline: 4px; } }
+
+.frames {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 4px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.frames button {
+  appearance: none; border: 0; background: transparent; color: var(--ink);
+  border-radius: 10px; padding: 7px 4px; font: inherit; cursor: pointer;
+  display: grid; align-content: center; text-align: center; min-height: 54px;
+}
+.frames .k { font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.15; }
+.frames .s { font-size: 12px; color: var(--muted); line-height: 1.25; }
+.frames button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.frames button[aria-selected="true"] .s { color: inherit; opacity: 0.85; }
+.frames button:not([aria-selected="true"]):hover { background: var(--accent-soft); }
+
+.btn {
+  appearance: none; font: inherit; font-weight: 700; font-size: 15px;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  padding: 0 16px; min-height: 50px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.small { min-height: 40px; font-size: 14px; padding: 0 12px; }
+.btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.btn:focus-visible, .frames button:focus-visible, .seg label:has(input:focus-visible),
+.chip:has(input:focus-visible), summary:focus-visible, input[type="range"]:focus-visible, input[type="url"]:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.panel { min-width: 0; display: grid; gap: 20px; }
+.explain { background: var(--accent-soft); border-radius: 16px; padding: 16px 18px 18px; display: grid; gap: 6px; align-content: start; }
+.pill { justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--surface); color: var(--accent); }
+.pill[data-state="on"] { background: var(--accent); color: var(--accent-ink); }
+.pill[data-state="end"] { background: var(--ink); color: var(--bg); }
+.explain h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 23px; line-height: 1.15; text-wrap: balance; }
+.explain p { margin: 0; line-height: 1.75; }
+
+.group { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 12px; min-width: 0; }
+.group h3 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.group h3 .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+.note { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+.m { font-family: var(--font-math); font-style: italic; white-space: nowrap; }
+.m sub { font-size: 0.68em; }
+.t-cx { color: var(--cx); } .t-cv { color: var(--cv); } .t-ca { color: var(--ca); } .t-cF { color: var(--cF); }
+.t-ek { color: var(--ekin); } .t-ep { color: var(--epot); } .t-q { color: var(--heat); } .t-g { color: var(--ffield); }
+.t-drv { color: var(--drv); } .t-phs { color: var(--phs); } .t-w1 { color: var(--w1); } .t-w2 { color: var(--w2); } .t-acc { color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 7px 10px; min-height: 42px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; user-select: none; font-size: 14px; }
+.chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.chip:has(input:checked) { border-color: var(--accent); }
+.chip:has(input:not(:checked)) { opacity: 0.5; }
+.chip:has(input:not(:checked)) .lbl { text-decoration: line-through; }
+
+.slider { display: grid; gap: 2px; }
+.slider .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.slider label, .slider .lab { font-weight: 700; }
+.slider output { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+input[type="range"] { width: 100%; height: 34px; margin: 0; accent-color: var(--accent); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); justify-self: start; max-width: 100%; }
+.seg label { position: relative; padding: 7px 12px; border-radius: 9px; cursor: pointer; font-size: 14px; font-variant-numeric: tabular-nums; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.dblock { display: grid; gap: 10px; }
+.optnote { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: baseline; }
+thead th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+tbody th { text-align: left; font-weight: 400; }
+tbody th .u { color: var(--muted); font-size: 12px; margin-left: 4px; }
+td { font-family: var(--font-math); font-size: 16px; min-width: 64px; white-space: nowrap; }
+td.txt { font-family: var(--font-body); font-size: 14px; }
+
+.eq { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 14px; font-family: var(--font-math); font-size: 19px; line-height: 1.9; }
+.term { display: grid; justify-items: center; }
+.term small { font-family: var(--font-body); font-size: 12px; line-height: 1.3; color: var(--muted); text-align: center; }
+
+/* the three cases of the damped oscillation, as on the slide */
+.cases { display: grid; gap: 8px; }
+.case { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); display: grid; gap: 2px; }
+.case.on { border-color: var(--accent); background: var(--accent-soft); }
+.case h4 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 17px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.case .tag { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.case .eq { font-size: 17px; line-height: 1.7; }
+.case p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+details { border-bottom: 1px solid var(--line); padding: 4px 0 10px; }
+details:last-child { border-bottom: 0; }
+summary { cursor: pointer; font-weight: 700; padding: 6px 0; line-height: 1.7; }
+details p { margin: 4px 0 0; line-height: 1.75; }
+.foot { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.6; }
+
+.step { display: grid; grid-template-columns: 30px 1fr; gap: 4px 10px; align-items: start; }
+.step .num { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 14px; margin-top: 2px; }
+.step > div { display: grid; gap: 6px; min-width: 0; }
+.step p { margin: 0; line-height: 1.7; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+
+
+/* ---------- the animation ---------- */
+.stagewrap { position: relative; min-width: 0; }
+canvas.c3 { display: block; width: 100%; max-width: 100%; border-radius: 16px; background: var(--floor); }
+canvas.osc { aspect-ratio: 16 / 10; }
+canvas.tall { aspect-ratio: 16 / 11; max-height: calc(100vh - 40px); touch-action: pan-y; }
+@media (max-width: 959px) {
+  canvas.osc { aspect-ratio: 4 / 3; max-height: 46vh; }
+  canvas.tall { aspect-ratio: 1 / 1; max-height: 54vh; }
+}
+.viewbtns { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; }
+.ctrls { position: absolute; top: 6px; left: 8px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+.ctrls > * { pointer-events: auto; }
+.ibtn { appearance: none; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  display: inline-grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 0 4px 14px -6px var(--shadow); }
+.ibtn svg { width: 20px; height: 20px; }
+.ibtn.big { width: 48px; height: 48px; background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.ibtn.big svg { width: 22px; height: 22px; }
+.ibtn:hover { border-color: var(--accent); }
+.ibtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* choose what the graph shows: small buttons on the canvas */
+.gsel { position: absolute; top: 10px; left: 40%; display: flex; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; box-shadow: 0 4px 14px -6px var(--shadow); }
+.gsel button { appearance: none; border: 0; background: transparent; color: var(--ink); font-family: var(--font-math); font-style: italic; font-size: 17px;
+  min-width: 34px; height: 32px; padding: 0 8px; border-radius: 999px; cursor: pointer; line-height: 1; white-space: nowrap; }
+.gsel button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+.gsel button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.gsel .e { font-style: normal; font-family: var(--font-body); font-weight: 700; font-size: 14px; }
+
+/* ---------- full screen ---------- */
+.stagewrap:fullscreen, .stagewrap.fs { background: var(--floor); display: block; }
+.stagewrap:-webkit-full-screen { background: var(--floor); display: block; }
+.stagewrap.fs { position: fixed; inset: 0; z-index: 100;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.stagewrap:fullscreen canvas.c3, .stagewrap.fs canvas.c3 { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; border-radius: 0; }
+.stagewrap:-webkit-full-screen canvas.c3 { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; border-radius: 0; }
+.stagewrap.fs .viewbtns { top: calc(env(safe-area-inset-top, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px); }
+.stagewrap.fs .ctrls { top: calc(env(safe-area-inset-top, 0px) + 6px); left: calc(env(safe-area-inset-left, 0px) + 12px); }
+body.fs-open { overflow: hidden; }
+/* in full screen: two side panels, one for what is shown and one for the settings. They hold the same controls as the page,
+   moved over while full screen lasts. On wide screens the animation gets narrower, on narrow ones the panel lies on top. */
+.viewbtns { z-index: 3; }
+.ctrls { z-index: 3; }
+.tbtn { appearance: none; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 14px; font-weight: 700; padding: 0 14px 0 11px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  box-shadow: 0 4px 14px -6px var(--shadow); white-space: nowrap; }
+.tbtn svg { width: 18px; height: 18px; flex: none; }
+.tbtn:hover { border-color: var(--accent); }
+.tbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.tbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.stagewrap { --fsw: min(400px, 36vw); }
+.fsside { position: absolute; top: 0; right: 0; bottom: 0; z-index: 2; width: var(--fsw); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); border-left: 1px solid var(--line);
+  padding: 64px calc(18px + env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 18px; display: grid; align-content: start; gap: 22px; }
+.fsp { display: grid; gap: 14px; min-width: 0; }
+.fsp > h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.15; }
+.fsp > h2 + .group { border-top: 0; padding-top: 0; }
+/* the display panel keeps only the switches: its heading says the same, the long note is on the page */
+.fsp[data-fsp="show"] .group > h3, .fsp[data-fsp="show"] .note { display: none; }
+.stagewrap.fsOn.side { padding-right: var(--fsw); }
+@media (max-width: 699px) {
+  .stagewrap.fsOn.side { padding-right: 0; }
+  .fsside { width: min(100%, 360px); box-shadow: -12px 0 32px -12px var(--shadow); }
+  .tbtn { width: 40px; padding: 0; justify-content: center; }
+  .tbtn .tl { display: none; }
+  .stagewrap.fsOn:not(.side) .viewbtns { flex-direction: column; align-items: flex-end; }
+}
+
+/* time derivatives: a dot (or two) above the letter */
+.dt, .dt2 { position: relative; display: inline-block; }
+.dt::after, .dt2::after { position: absolute; left: 55%; top: -0.32em; transform: translateX(-50%); font-style: normal; line-height: 1; }
+.dt::after { content: "\02D9"; }
+.dt2::after { content: "\00A8"; }
+
+/* ---------- QR code ---------- */
+.qr-overlay { position: fixed; inset: 0; z-index: 50; background: var(--scrim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: grid; place-items: center; overflow-y: auto;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.qr-box { width: min(100%, 520px); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: grid; gap: 12px; box-shadow: 0 20px 60px var(--shadow); }
+.qr-box h2 { margin: 0; font-family: var(--font-display); font-size: 26px; }
+.qr-code { background: var(--qr-bg); color: var(--qr-ink); border-radius: 14px; padding: 10px; display: grid; place-items: center; width: min(100%, 64vh); justify-self: center; aspect-ratio: 1 / 1; }
+.qr-code canvas { width: 100%; height: auto; image-rendering: pixelated; display: block; }
+.qr-code p { margin: 0; padding: 16px; text-align: center; font-size: 14px; }
+.qr-url { font-size: 15px; word-break: break-all; text-align: center; margin: 0; color: var(--muted); }
+.qr-box label { font-weight: 700; font-size: 14px; }
+.qr-box input[type="url"] { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.qr-row { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* phones: a compact header, so the animation starts high up */
+@media (max-width: 959px) {
+  body { padding-top: 10px; }
+  .app { gap: 10px; }
+  .top { align-items: center; }
+  h1 { font-size: 24px; }
+  .eyebrow { font-size: 11px; }
+  .lead { display: none; }
+  #qrBtn { min-height: 38px; padding: 0 10px; font-size: 13px; }
+  .pages { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .pages::-webkit-scrollbar { display: none; }
+  .pages a { flex: none; min-height: 38px; font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .frames .k { font-size: 15px; } .frames .s { font-size: 11px; }
+  .btn { padding: 0 12px; } .eq { font-size: 17px; }
+  .seg label { padding: 6px 9px; }
+  .gsel button { min-width: 30px; padding: 0 6px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* ---------- Wellenwanne: blue water, gold rays ---------- */
+:root { --front: #D08700; --kvec: #DB3A1F; --sea1: #1A5A96; --sea2: #A6DAF7; --sky: #FFFFFF; --seabed: #DCD8E4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --front: #FFC233; --kvec: #FF6B4A; --sea1: #0E3B69; --sea2: #6BC2F0; --sky: #A9BCE0; --seabed: #26222F; }
+}
+:root[data-theme="dark"] { --front: #FFC233; --kvec: #FF6B4A; --sea1: #0E3B69; --sea2: #6BC2F0; --sky: #A9BCE0; --seabed: #26222F; }
+
+.v3 { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 11; max-height: calc(100vh - 40px); border-radius: 16px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, var(--surface), var(--floor) 72%); }
+.v3 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.v3 canvas.ovl { pointer-events: none; }
+@media (max-width: 959px) { .v3 { aspect-ratio: 1 / 1; max-height: 58vh; } }
+.stagewrap:fullscreen .v3, .stagewrap.fs .v3 { height: 100%; max-height: none; aspect-ratio: auto; border-radius: 0; }
+.stagewrap:-webkit-full-screen .v3 { height: 100%; max-height: none; aspect-ratio: auto; border-radius: 0; }
+
+/* choice of the wave: three buttons in the style of the tabs */
+.frames.three { grid-template-columns: repeat(3, 1fr); }
+.frames button[aria-checked="true"], .frames button[aria-checked="true"]:hover { background: var(--accent); color: var(--accent-ink); }
+.frames button[aria-checked="true"] .s { color: inherit; opacity: 0.85; }
+.sw { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+
+/* ---------- Übung 13 ---------- */
+.v3.flat { background: var(--floor); }
+.sndrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn .hz { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.btn[aria-pressed="true"] .hz { color: inherit; }
+.ordtab td { min-width: 0; }
+.ordtab th[scope="col"] { text-align: right; }
+.ordtab th[scope="col"]:first-child { text-align: left; }
+.ordtab tr.on th, .ordtab tr.on td { background: var(--accent-soft); }
+/* Doppler: one row per receiver, with a play button */
+.rcv tbody th, .rcv td { vertical-align: middle; }
+.rcv td { min-width: 0; }
+.rcv thead th:first-child { text-align: left; }
+.rcv td.pl { width: 1%; padding: 3px 0 3px 8px; }
+.rcv .btn { min-height: 36px; width: 40px; padding: 0; justify-content: center; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* three pages: on phones the tabs get smaller so that all three fit */
+@media (max-width: 480px) {
+  .pages a { padding: 0 10px 0 5px; gap: 5px; font-size: 13.5px; }
+  .pages .n { width: 24px; height: 24px; font-size: 13px; }
+  .pages .lg { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="titles">
+      <p class="eyebrow">Physik I · Übung 13</p>
+      <h1 id="h1">Schwebung</h1>
+      <p class="lead" id="lead"></p>
+    </div>
+    <button class="btn small" id="qrBtn" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h4v2h-2v2h-2v-4zm-4 4h2v4h-2v-4zm4 2h4v2h-4v-2zm2-2h2v2h-2v-2z"/></svg>
+      QR-Code
+    </button>
+  </header>
+
+  <nav class="pages" aria-label="Seiten">
+    <a href="#schwebung" data-page="s"><span class="n">1</span>Schwebung</a>
+    <a href="#beugung" data-page="b"><span class="n">2</span>Beugung</a>
+    <a href="#doppler" data-page="d"><span class="n">3</span><span>Doppler<span class="lg">effekt</span></span></a>
+  </nav>
+
+  <!-- ================= Seite 1: Schwebung ================= -->
+  <main class="layout" data-pg="s" hidden>
+    <section class="stage" aria-label="Zwei Schwingungen und ihre Summe">
+      <div class="stagewrap">
+        <canvas class="c3 tall" id="s-cv" role="img" aria-label="Oben zwei Schwingungen mit verschiedener Frequenz, unten ihre Summe mit Hüllkurve, rechts das Zeigerdiagramm"></canvas>
+        <div class="viewbtns"><button class="ibtn fullBtn" type="button" title="Vollbild" aria-label="Vollbild"></button></div>
+        <div class="ctrls">
+          <button class="ibtn big playBtn" type="button" data-p="s" title="Pause" aria-label="Pause"></button>
+          <button class="ibtn resetBtn" type="button" data-p="s" title="Zurück zum Start" aria-label="Zurück zum Start"></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="frames" role="tablist" aria-label="Inhalt wählen">
+        <button type="button" role="tab" data-tab="s-main" aria-selected="true"><span class="k">Versuch</span><span class="s">Einstellungen und Fragen</span></button>
+        <button type="button" role="tab" data-tab="s-dgl" aria-selected="false"><span class="k">Herleitung</span><span class="s">Woher die Schwebung kommt</span></button>
+      </div>
+
+      <div id="s-main" class="panel">
+        <article class="explain" aria-live="polite">
+          <span class="pill" id="s-pill"></span>
+          <h2 id="s-eTitle"></h2>
+          <p id="s-eText"></p>
+        </article>
+
+        <section class="group" aria-labelledby="s-h-pre">
+          <h3 id="s-h-pre">Beispiele</h3>
+          <div class="presets" aria-label="Beispiel wählen">
+            <button class="btn small" type="button" data-sp="schweb">Schwebung</button>
+            <button class="btn small" type="button" data-sp="langsam">Langsame Schwebung</button>
+            <button class="btn small" type="button" data-sp="gleich">Gleiche Frequenz</button>
+            <button class="btn small" type="button" data-sp="ungleich">Ungleiche Amplituden</button>
+            <button class="btn small" type="button" data-sp="folie">Folie: <span class="m">f<sub>2</sub> = 2 f<sub>1</sub></span></button>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="s-h-1">
+          <h3 id="s-h-1"><span class="dot" style="background:var(--w1)"></span>Schwingung 1</h3>
+          <div class="slider"><div class="row"><label for="s-f1">Frequenz <span class="m">f<sub>1</sub></span></label><output id="s-f1Out"></output></div><input type="range" id="s-f1" min="0.5" max="10" step="0.05" value="4"></div>
+          <div class="slider"><div class="row"><label for="s-A1">Amplitude <span class="m">A<sub>1</sub></span></label><output id="s-A1Out"></output></div><input type="range" id="s-A1" min="0" max="1" step="0.05" value="1"></div>
+        </section>
+
+        <section class="group" aria-labelledby="s-h-2">
+          <h3 id="s-h-2"><span class="dot" style="background:var(--k2)"></span>Schwingung 2</h3>
+          <div class="slider"><div class="row"><label for="s-f2">Frequenz <span class="m">f<sub>2</sub></span></label><output id="s-f2Out"></output></div><input type="range" id="s-f2" min="0.5" max="10" step="0.05" value="4.5"></div>
+          <div class="slider"><div class="row"><label for="s-A2">Amplitude <span class="m">A<sub>2</sub></span></label><output id="s-A2Out"></output></div><input type="range" id="s-A2" min="0" max="1" step="0.05" value="1"></div>
+        </section>
+
+        <section class="group" aria-labelledby="s-h-time">
+          <h3 id="s-h-time">Zeit</h3>
+          <div class="slider">
+            <div class="row"><span class="lab" id="s-winLbl">Zeitfenster</span></div>
+            <div class="seg" role="radiogroup" aria-labelledby="s-winLbl">
+              <label><input type="radio" name="s-win" value="2">2 s</label>
+              <label><input type="radio" name="s-win" value="5" checked>5 s</label>
+              <label><input type="radio" name="s-win" value="10">10 s</label>
+            </div>
+          </div>
+          <div class="slider">
+            <div class="row"><span class="lab" id="s-tempoLbl">Tempo</span></div>
+            <div class="seg" role="radiogroup" aria-labelledby="s-tempoLbl">
+              <label><input type="radio" name="s-tempo" value="0.1">0.1×</label>
+              <label><input type="radio" name="s-tempo" value="0.25" checked>0.25×</label>
+              <label><input type="radio" name="s-tempo" value="0.5">0.5×</label>
+              <label><input type="radio" name="s-tempo" value="1">1×</label>
+            </div>
+          </div>
+          <p class="note">Wie auf einem Oszilloskop: Der Zeitpunkt läuft von links nach rechts, dann beginnt das nächste Fenster. Ein Klick ins Bild springt zu diesem Zeitpunkt.</p>
+        </section>
+
+        <section class="group" aria-labelledby="s-h-show">
+          <h3 id="s-h-show">Anzeigen</h3>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="s-env" checked><span class="lbl">Hüllkurve</span></label>
+            <label class="chip"><input type="checkbox" id="s-mark" checked><span class="lbl">Gleichphasig und gegenphasig</span></label>
+            <label class="chip"><input type="checkbox" id="s-comp"><span class="lbl">Einzelne Schwingungen auch unten</span></label>
+            <label class="chip"><input type="checkbox" id="s-ph" checked><span class="lbl">Zeigerdiagramm</span></label>
+            <label class="chip"><input type="checkbox" id="s-rot"><span class="lbl">Zeiger mitdrehen</span></label>
+          </div>
+          <p class="note">Oben die beiden Schwingungen an einem festen Ort, zum Beispiel am Ohr. Unten ihre Summe. Rechts dreht sich jede Schwingung als Zeiger. Die Höhe der Zeigerspitze ist die Auslenkung, die Länge des grünen Summenzeigers ist die momentane Amplitude.</p>
+        </section>
+
+        <section class="group" aria-labelledby="s-h-snd">
+          <h3 id="s-h-snd">Anhören</h3>
+          <div class="sndrow"><button class="btn small" type="button" id="s-snd" aria-pressed="false">Ton einschalten</button></div>
+          <p class="note" id="s-sndNote"></p>
+        </section>
+
+        <section class="group" aria-labelledby="s-h-num">
+          <h3 id="s-h-num">Messwerte</h3>
+          <div class="tablewrap"><table><tbody id="s-num"></tbody></table></div>
+        </section>
+
+        <section class="group" aria-labelledby="s-h-eq">
+          <h3 id="s-h-eq">Formeln</h3>
+          <div id="s-eq" class="dblock"></div>
+        </section>
+
+        <section class="group" aria-labelledby="s-h-try">
+          <h3 id="s-h-try">Zum Ausprobieren</h3>
+          <div id="s-try"></div>
+          <p class="foot" id="s-foot"></p>
+        </section>
+      </div>
+
+      <div id="s-dgl" class="panel" hidden><div id="s-dglBox" class="panel"></div></div>
+    </aside>
+  </main>
+
+  <!-- ================= Seite 2: Beugung ================= -->
+  <main class="layout" data-pg="b" hidden>
+    <section class="stage" aria-label="Wellenwanne mit Spalt">
+      <div class="stagewrap">
+        <div class="v3 flat" id="b-v3">
+          <canvas id="b-gl" role="img" aria-label="Wellenwanne von oben: Eine ebene Welle kommt von links und läuft durch einen Spalt oder einen Doppelspalt. Rechts die Intensität weit weg, je nach Richtung."></canvas>
+          <canvas class="ovl" id="b-ov" aria-hidden="true"></canvas>
+        </div>
+        <div class="gsel" id="b-gsel" role="radiogroup" aria-label="Darstellung"></div>
+        <div class="viewbtns"><button class="ibtn fullBtn" type="button" title="Vollbild" aria-label="Vollbild"></button></div>
+        <div class="ctrls">
+          <button class="ibtn big playBtn" type="button" data-p="b" title="Pause" aria-label="Pause"></button>
+          <button class="ibtn resetBtn" type="button" data-p="b" title="Zurück zum Start" aria-label="Zurück zum Start"></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="frames" role="tablist" aria-label="Inhalt wählen">
+        <button type="button" role="tab" data-tab="b-main" aria-selected="true"><span class="k">Versuch</span><span class="s">Einstellungen und Fragen</span></button>
+        <button type="button" role="tab" data-tab="b-dgl" aria-selected="false"><span class="k">Huygens</span><span class="s">Warum die Welle um die Ecke läuft</span></button>
+      </div>
+
+      <div id="b-main" class="panel">
+        <article class="explain" aria-live="polite">
+          <span class="pill" id="b-pill"></span>
+          <h2 id="b-eTitle"></h2>
+          <p id="b-eText"></p>
+        </article>
+
+        <section class="group" aria-labelledby="b-h-scene">
+          <h3 id="b-h-scene">Aufbau</h3>
+          <div class="frames" role="radiogroup" aria-label="Spalt wählen">
+            <button type="button" role="radio" data-bs="einzel" aria-checked="true"><span class="k">Einzelspalt</span><span class="s">Breite <span class="m">d</span></span></button>
+            <button type="button" role="radio" data-bs="doppel" aria-checked="false"><span class="k">Doppelspalt</span><span class="s">Abstand <span class="m">b</span></span></button>
+          </div>
+          <div class="presets" aria-label="Beispiel wählen">
+            <button class="btn small" type="button" data-bp="einzel">Folie: Einzelspalt</button>
+            <button class="btn small" type="button" data-bp="doppel">Folie: Doppelspalt</button>
+            <button class="btn small" type="button" data-bp="eng">Enger Spalt</button>
+            <button class="btn small" type="button" data-bp="breit">Breiter Spalt</button>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="b-h-par">
+          <h3 id="b-h-par">Welle und Spalt</h3>
+          <div class="slider"><div class="row"><label for="b-lam">Wellenlänge <span class="m">λ</span></label><output id="b-lamOut"></output></div><input type="range" id="b-lam" min="0.4" max="3" step="0.05" value="1"></div>
+          <div class="slider"><div class="row"><label for="b-d">Spaltbreite <span class="m">d</span></label><output id="b-dOut"></output></div><input type="range" id="b-d" min="0.2" max="10" step="0.1" value="3"></div>
+          <div class="slider" id="b-bRow" hidden><div class="row"><label for="b-b">Spaltabstand <span class="m">b</span></label><output id="b-bOut"></output></div><input type="range" id="b-b" min="0.5" max="12" step="0.1" value="3"></div>
+          <p class="note" id="b-parNote"></p>
+        </section>
+
+        <section class="group" aria-labelledby="b-h-ord">
+          <h3 id="b-h-ord">Gangunterschied</h3>
+          <div class="slider">
+            <div class="row"><span class="lab" id="b-nLbl">Ordnung des Maximums <span class="m">n</span></span></div>
+            <div class="seg" role="radiogroup" aria-labelledby="b-nLbl">
+              <label><input type="radio" name="b-n" value="1" checked>1</label>
+              <label><input type="radio" name="b-n" value="2">2</label>
+              <label><input type="radio" name="b-n" value="3">3</label>
+            </div>
+          </div>
+          <p class="optnote" id="b-ordNote"></p>
+        </section>
+
+        <section class="group" aria-labelledby="b-h-show">
+          <h3 id="b-h-show">Anzeigen</h3>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="b-max" checked><span class="lbl">Richtungen der Maxima</span></label>
+            <label class="chip"><input type="checkbox" id="b-min"><span class="lbl">Richtungen der Minima</span></label>
+            <label class="chip"><input type="checkbox" id="b-ds" checked><span class="lbl">Gangunterschied</span></label>
+            <label class="chip"><input type="checkbox" id="b-src"><span class="lbl">Huygens-Quellen</span></label>
+            <label class="chip"><input type="checkbox" id="b-comp" checked><span class="lbl">Helligkeit ausgleichen</span></label>
+          </div>
+          <div class="slider">
+            <div class="row"><span class="lab" id="b-tempoLbl">Tempo</span></div>
+            <div class="seg" role="radiogroup" aria-labelledby="b-tempoLbl">
+              <label><input type="radio" name="b-tempo" value="0.25">0.25×</label>
+              <label><input type="radio" name="b-tempo" value="0.5">0.5×</label>
+              <label><input type="radio" name="b-tempo" value="1" checked>1×</label>
+            </div>
+          </div>
+          <p class="note">Oben im Bild wählst du zwischen dem Momentbild <span class="m">Ψ</span> (hell ist ein Wellenberg, dunkel ein Tal) und der Intensität <span class="m">I</span>, dem zeitlichen Mittel. Weit weg vom Spalt wird die Welle schwach. „Helligkeit ausgleichen“ hebt sie dort an, damit man das Muster sieht.</p>
+        </section>
+
+        <section class="group" aria-labelledby="b-h-num">
+          <h3 id="b-h-num">Messwerte</h3>
+          <div class="tablewrap"><table><tbody id="b-num"></tbody></table></div>
+          <div class="tablewrap"><table class="ordtab"><thead><tr><th scope="col">Ordnung</th><th scope="col">Maximum</th><th scope="col">Minimum</th></tr></thead><tbody id="b-tab"></tbody></table></div>
+          <p class="optnote" id="b-tabNote"></p>
+        </section>
+
+        <section class="group" aria-labelledby="b-h-eq">
+          <h3 id="b-h-eq">Formeln wie auf der Folie</h3>
+          <div id="b-eq" class="dblock"></div>
+        </section>
+
+        <section class="group" aria-labelledby="b-h-try">
+          <h3 id="b-h-try">Zum Ausprobieren</h3>
+          <div id="b-try"></div>
+          <p class="foot" id="b-foot"></p>
+        </section>
+      </div>
+
+      <div id="b-dgl" class="panel" hidden><div id="b-dglBox" class="panel"></div></div>
+    </aside>
+  </main>
+
+  <!-- ================= Seite 3: Dopplereffekt ================= -->
+  <main class="layout" data-pg="d" hidden>
+    <section class="stage" aria-label="Wellenberge einer Quelle von oben">
+      <div class="stagewrap">
+        <canvas class="c3 tall" id="d-cv" role="img" aria-label="Wellenberge von oben gesehen: eine bewegte Quelle, ein bewegter Beobachter oder ein Echo. Unten die Schwingungen, die bei den Beobachtern ankommen."></canvas>
+        <div class="viewbtns"><button class="ibtn fullBtn" type="button" title="Vollbild" aria-label="Vollbild"></button></div>
+        <div class="ctrls">
+          <button class="ibtn big playBtn" type="button" data-p="d" title="Pause" aria-label="Pause"></button>
+          <button class="ibtn resetBtn" type="button" data-p="d" title="Zurück zum Start" aria-label="Zurück zum Start"></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="frames" role="tablist" aria-label="Inhalt wählen">
+        <button type="button" role="tab" data-tab="d-main" aria-selected="true"><span class="k">Versuch</span><span class="s">Einstellungen und Fragen</span></button>
+        <button type="button" role="tab" data-tab="d-dgl" aria-selected="false"><span class="k">Herleitung</span><span class="s">Woher die Formeln kommen</span></button>
+      </div>
+
+      <div id="d-main" class="panel">
+        <article class="explain" aria-live="polite">
+          <span class="pill" id="d-pill"></span>
+          <h2 id="d-eTitle"></h2>
+          <p id="d-eText"></p>
+        </article>
+
+        <section class="group" aria-labelledby="d-h-scene">
+          <h3 id="d-h-scene">Wer bewegt sich?</h3>
+          <div class="frames three" role="radiogroup" aria-label="Situation wählen">
+            <button type="button" role="radio" data-ds="quelle" aria-checked="true"><span class="k">Quelle</span><span class="s">Krankenwagen</span></button>
+            <button type="button" role="radio" data-ds="radler" aria-checked="false"><span class="k">Beobachter</span><span class="s">Radler</span></button>
+            <button type="button" role="radio" data-ds="echo" aria-checked="false"><span class="k">Echo</span><span class="s">Fledermaus</span></button>
+          </div>
+          <div class="presets" id="d-pre" aria-label="Beispiel wählen"></div>
+        </section>
+
+        <section class="group" aria-labelledby="d-h-par">
+          <h3 id="d-h-par">Bewegung und Ton</h3>
+          <div class="slider"><div class="row"><label for="d-v" id="d-vLab">Geschwindigkeit <span class="m">v</span></label><output id="d-vOut"></output></div><input type="range" id="d-v" min="0" max="520" step="1" value="30"></div>
+          <div class="slider"><div class="row"><label for="d-nu" id="d-nuLab">Frequenz der Quelle <span class="m">ν<sub>0</sub></span></label><output id="d-nuOut"></output></div><input type="range" id="d-nu" min="100" max="2000" step="10" value="700"></div>
+          <div class="slider" id="d-dirRow" hidden>
+            <div class="row"><span class="lab" id="d-dirLbl">Der Radler fährt</span></div>
+            <div class="seg" role="radiogroup" aria-labelledby="d-dirLbl">
+              <label><input type="radio" name="d-dir" value="hin" checked>auf die Quelle zu</label>
+              <label><input type="radio" name="d-dir" value="weg">von der Quelle weg</label>
+            </div>
+          </div>
+          <p class="note" id="d-parNote"></p>
+        </section>
+
+        <section class="group" aria-labelledby="d-h-snd">
+          <h3 id="d-h-snd">Was ankommt</h3>
+          <div class="tablewrap"><table class="rcv">
+            <thead><tr><th scope="col">Wer</th><th scope="col">Frequenz</th><th scope="col">Wellenlänge</th><th scope="col"><span class="vh">Anhören</span></th></tr></thead>
+            <tbody id="d-num"></tbody>
+          </table></div>
+          <div class="sndrow" id="d-snd"></div>
+          <p class="note" id="d-sndNote"></p>
+        </section>
+
+        <section class="group" aria-labelledby="d-h-show">
+          <h3 id="d-h-show">Anzeigen</h3>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="d-lam" checked><span class="lbl">Wellenlängen markieren</span></label>
+            <label class="chip"><input type="checkbox" id="d-strip" checked><span class="lbl">Empfangene Schwingungen</span></label>
+            <label class="chip"><input type="checkbox" id="d-ex"><span class="lbl">Langsame Bewegung im Bild übertreiben</span></label>
+          </div>
+          <div class="slider">
+            <div class="row"><span class="lab" id="d-tempoLbl">Tempo</span></div>
+            <div class="seg" role="radiogroup" aria-labelledby="d-tempoLbl">
+              <label><input type="radio" name="d-tempo" value="0.25">0.25×</label>
+              <label><input type="radio" name="d-tempo" value="0.5">0.5×</label>
+              <label><input type="radio" name="d-tempo" value="1" checked>1×</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="d-h-eq">
+          <h3 id="d-h-eq">Formel wie auf der Folie</h3>
+          <div id="d-eq" class="dblock"></div>
+        </section>
+
+        <section class="group" aria-labelledby="d-h-try">
+          <h3 id="d-h-try">Zum Ausprobieren</h3>
+          <div id="d-try"></div>
+          <p class="foot" id="d-foot"></p>
+        </section>
+      </div>
+
+      <div id="d-dgl" class="panel" hidden><div id="d-dglBox" class="panel"></div></div>
+    </aside>
+  </main>
+</div>
+<div class="qr-overlay" id="qr" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="qr-box">
+    <h2 id="qrTitle">Mit dem Handy öffnen</h2>
+    <div class="qr-code" id="qrCode"></div>
+    <p class="qr-url" id="qrUrlText"></p>
+    <label for="qrUrl">Adresse dieser Seite</label>
+    <input type="url" id="qrUrl" placeholder="https://…" autocomplete="off" spellcheck="false">
+    <div class="qr-row"><button class="btn small" id="qrClose" type="button">Schliessen</button></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // Address put into the QR code when the page runs inside a frame (e.g. the claude.ai viewer).
+  // Hosted on its own, the page uses its own address. Put the GitHub Pages address here.
+  const SHARE_URL = '';
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const MATH = '"STIX Two Text", "Cambria Math", "Times New Roman", serif';
+  const BODY = '"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif';
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const DEG = 180 / Math.PI, TAU = 2 * Math.PI;
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(v, d = 0) {
+    if (!isFinite(v)) return '—';
+    if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0;
+    return v.toLocaleString('de-CH', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
+  }
+  const M = s => `<span class="m">${s}</span>`;
+  const eqn = (f, s = '') => `<div class="eq"><span class="term">${M(f)}${s ? `<small>${s}</small>` : ''}</span></div>`;
+  const eqs = (...t) => `<div class="eq">${t.map(([f, s]) => `<span class="term">${M(f)}${s ? `<small>${s}</small>` : ''}</span>`).join('')}</div>`;
+  const stepBox = (n, body) => `<div class="step"><span class="num">${n}</span><div>${body}</div></div>`;
+  const detailsList = T => T.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+  const tableRows = rows => rows.map(r => `<tr><th scope="row">${r[0]}<span class="u">${r[1]}</span></th><td>${r[2]}</td></tr>`).join('');
+  function setHTML(el, html) { if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; } }
+  function niceCeil(v) {
+    const e = Math.pow(10, Math.floor(Math.log10(v)));
+    for (const s of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (s * e >= v * (1 - 1e-9)) return s * e;
+    return 10 * e;
+  }
+
+  /* ---------- colours and canvas helpers ---------- */
+  const C = {}, RGB = {};
+  const TOKENS = ['floor', 'grid', 'grid2', 'mark', 'muted', 'ink', 'halo', 'surface', 'accent', 'block', 'blockedge', 'spring', 'equi',
+    'ffield', 'ekin', 'epot', 'heat', 'cx', 'cv', 'ca', 'cF', 'line', 'drv', 'phs', 'fluid', 'k1', 'k2', 'k3', 'w1', 'w2', 'pos', 'neg', 'front', 'kvec', 'sea1', 'sea2', 'sky', 'seabed'];
+  const PG = {};
+  function toRGB(s) {
+    s = (s || '').trim();
+    if (s[0] === '#') {
+      if (s.length === 4) s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+      const n = parseInt(s.slice(1, 7), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    const m = s.match(/[\d.]+/g);
+    return m ? m.slice(0, 3).map(Number) : [128, 128, 128];
+  }
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    for (const k of TOKENS) { C[k] = cs.getPropertyValue('--' + k).trim(); RGB[k] = toRGB(C[k]); }
+    for (const p of Object.values(PG)) p.S.dirty = true;
+  }
+  function fit(cv) {
+    const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    const w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    return { ctx, w: r.width, h: r.height };
+  }
+  function arrow(ctx, x0, y0, dx, dy, col, lw) {
+    const L = Math.hypot(dx, dy);
+    if (L < 3) return false;
+    const ux = dx / L, uy = dy / L, hl = Math.min(L * 0.55, lw * 3.6), hw = hl * 0.55;
+    const tx = x0 + dx, ty = y0 + dy, bx = tx - ux * hl, by = ty - uy * hl;
+    const headPath = () => { ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx - uy * hw, by + ux * hw); ctx.lineTo(bx + uy * hw, by - ux * hw); ctx.closePath(); };
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = C.halo; ctx.lineWidth = lw + 3;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(bx, by); ctx.stroke();
+    ctx.lineWidth = 3; headPath(); ctx.stroke();
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(bx + ux, by + uy); ctx.stroke();
+    headPath(); ctx.fill();
+    return true;
+  }
+  // right end of the free space in the band at the top of a canvas: left of the round buttons (more of them in full screen)
+  function freeRight(cv, w) {
+    const vb = cv.parentElement.querySelector('.viewbtns');
+    if (!vb || !vb.offsetWidth) return w - 56;
+    return Math.min(w - 56, vb.getBoundingClientRect().left - cv.getBoundingClientRect().left - 10);
+  }
+  function text(ctx, s, x, y, col, font, align = 'center', base = 'middle') {
+    ctx.save(); ctx.font = font; ctx.textAlign = align; ctx.textBaseline = base;
+    ctx.lineJoin = 'round'; ctx.strokeStyle = C.halo; ctx.lineWidth = 4; ctx.strokeText(s, x, y);
+    ctx.fillStyle = col; ctx.fillText(s, x, y); ctx.restore();
+  }
+  // italic symbol with an optional subscript, e.g. F_D
+  function sym(ctx, x, y, s, sub, col, fs = 15) {
+    ctx.save(); ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = `italic ${fs}px ${MATH}`; const w1 = ctx.measureText(s).width;
+    ctx.strokeStyle = C.halo; ctx.lineWidth = 4; ctx.fillStyle = col;
+    ctx.strokeText(s, x, y); ctx.fillText(s, x, y);
+    if (sub) { ctx.font = `italic ${Math.round(fs * 0.68)}px ${MATH}`; ctx.strokeText(sub, x + w1 + 1, y + fs * 0.3); ctx.fillText(sub, x + w1 + 1, y + fs * 0.3); }
+    ctx.restore();
+  }
+  // time axis with ticks at least 44 px apart
+  function timeTicks(ctx, X, tw0, tw1, pps, gx0, gx1, gy0, gy1) {
+    const tStep = [0.25, 0.5, 1, 2, 5].find(s => s * pps >= 44) || 5;
+    ctx.fillStyle = C.muted; ctx.font = `12px ${BODY}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (let t = Math.ceil(tw0 / tStep) * tStep; t <= tw1 + 1e-9; t += tStep) {
+      const x = X(t); if (x < gx0 + 8 || x > gx1 - 34) continue;
+      ctx.fillText(fmt(t, tStep < 1 ? (tStep < 0.5 ? 2 : 1) : 0), x, gy1 + 5);
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, gy0); ctx.lineTo(x, gy1); ctx.stroke();
+    }
+    text(ctx, 't / s', gx1, gy1 + 13, C.ink, `italic 13px ${MATH}`, 'right', 'top');
+  }
+  const ICON = {
+    pause: '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    play: '<svg class="i-play" hidden viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',
+    reset: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>',
+    full: '<svg class="i-full" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
+    exit: '<svg class="i-exit" hidden viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>',
+  };
+  $$('.playBtn').forEach(b => { b.innerHTML = ICON.pause + ICON.play; });
+  $$('.resetBtn').forEach(b => { b.innerHTML = ICON.reset; });
+  $$('.fullBtn').forEach(b => { b.innerHTML = ICON.full + ICON.exit; });
+  function syncPlay(key) {
+    const b = $(`.playBtn[data-p="${key}"]`), run = PG[key].S.run;
+    b.querySelector('.i-pause').toggleAttribute('hidden', !run); b.querySelector('.i-play').toggleAttribute('hidden', run);
+    b.title = run ? 'Pause' : 'Start'; b.setAttribute('aria-label', b.title);
+  }
+
+
+  // a dimension line with arrow heads on both ends; the label sits beside the middle (side 1: left of the direction x0 → x1)
+  function dimLine(ctx, x0, y0, x1, y1, col, label, side = 1, fs = 15) {
+    const L = Math.hypot(x1 - x0, y1 - y0); if (L < 4) return;
+    const ux = (x1 - x0) / L, uy = (y1 - y0) / L, hl = Math.min(7, L / 3), hw = hl * 0.5;
+    const pth = () => {
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+      for (const [px, py, s] of [[x0, y0, 1], [x1, y1, -1]]) {
+        ctx.moveTo(px + s * ux * hl - uy * hw, py + s * uy * hl + ux * hw); ctx.lineTo(px, py);
+        ctx.lineTo(px + s * ux * hl + uy * hw, py + s * uy * hl - ux * hw);
+      }
+    };
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = C.halo; ctx.lineWidth = 4.5; pth(); ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = 1.6; pth(); ctx.stroke();
+    ctx.restore();
+    if (label) {
+      const nx = uy * side, ny = -ux * side, off = fs * 0.75 + 2;
+      const mx = (x0 + x1) / 2 + nx * off, my = (y0 + y1) / 2 + ny * off;
+      if (Array.isArray(label)) symEq(ctx, mx, my, label[0], label[1], label[2] || '', col, fs);
+      else text(ctx, label, mx, my, col, `italic ${fs}px ${MATH}`);
+    }
+  }
+  // "T_S = 2.00 s": an italic symbol with subscript and an upright rest, centred (or left-aligned) at x
+  function symEq(ctx, x, y, s, sub, rest, col, fs = 15, align = 'center') {
+    ctx.save();
+    ctx.font = `italic ${fs}px ${MATH}`; const w1 = ctx.measureText(s).width;
+    ctx.font = `italic ${Math.round(fs * 0.68)}px ${MATH}`; const w2 = sub ? ctx.measureText(sub).width + 1 : 0;
+    ctx.font = `${fs}px ${MATH}`; const w3 = rest ? ctx.measureText(rest).width : 0;
+    ctx.restore();
+    const x0 = align === 'center' ? x - (w1 + w2 + w3) / 2 : align === 'right' ? x - (w1 + w2 + w3) : x;
+    sym(ctx, x0, y, s, sub, col, fs);
+    if (rest) text(ctx, rest, x0 + w1 + w2, y, col, `${fs}px ${MATH}`, 'left');
+  }
+
+  /* ---------- sound: steady sine tones (Schwebung) and short tones (Doppler) ---------- */
+  const AU = (() => {
+    let ac = null, master = null;
+    function ctx() {
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!A) return null;
+      try {
+        if (!ac) { ac = new A(); master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination); }
+        if (ac.state === 'suspended' && ac.resume) ac.resume().catch(() => {});
+      } catch (e) { return null; }
+      return ac;
+    }
+    // several sine tones that keep sounding: list = [{ f, a }]; returns { set(list), stop() } or null
+    function hold(list) {
+      const c = ctx(); if (!c) return null;
+      const out = c.createGain(); out.gain.value = 0; out.connect(master);
+      const nodes = list.map(x => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.value = x.f; g.gain.value = x.a;
+        o.connect(g); g.connect(out); o.start(); return { o, g };
+      });
+      const set = L => L.forEach((x, i) => {
+        nodes[i].o.frequency.setTargetAtTime(x.f, c.currentTime, 0.02);
+        nodes[i].g.gain.setTargetAtTime(x.a, c.currentTime, 0.03);
+      });
+      out.gain.setTargetAtTime(1, c.currentTime, 0.05);
+      return {
+        set,
+        stop() {
+          out.gain.setTargetAtTime(0, c.currentTime, 0.05);
+          setTimeout(() => { nodes.forEach(n => { try { n.o.stop(); } catch (e) { /* already stopped */ } }); out.disconnect(); }, 400);
+        },
+      };
+    }
+    // one short tone, starting after delay seconds
+    function beep(f, dur = 1, delay = 0, a = 0.22) {
+      const c = ctx(); if (!c || !(f > 0)) return false;
+      const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + 0.03 + delay;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(a, t0 + 0.04);
+      g.gain.setValueAtTime(a, t0 + dur - 0.12); g.gain.linearRampToValueAtTime(0, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+      return true;
+    }
+    return { hold, beep, ok: () => !!(window.AudioContext || window.webkitAudioContext) };
+  })();
+
+  /* =====================================================================
+     Seite 1: Schwebung. Zwei Schwingungen am selben Ort (zum Beispiel am Ohr), exakt berechnet:
+     Ψ1 = A1 sin(2π f1 t), Ψ2 = A2 sin(2π f2 t), Ψ = Ψ1 + Ψ2.
+     ===================================================================== */
+  PG.s = (() => {
+    const cv = $('#s-cv');
+    const PRE = {
+      schweb: { f1: 4, f2: 4.5, A1: 1, A2: 1, W: 5 },
+      langsam: { f1: 4, f2: 4.2, A1: 1, A2: 1, W: 10 },
+      gleich: { f1: 4, f2: 4, A1: 1, A2: 1, W: 5 },
+      ungleich: { f1: 4, f2: 4.5, A1: 1, A2: 0.5, W: 5 },
+      folie: { f1: 0.5, f2: 1, A1: 1, A2: 1, W: 5 },
+    };
+    const S = {
+      f1: 4, f2: 4.5, A1: 1, A2: 1, W: 5, t: 0, run: true, tempo: 0.25, dirty: true, preset: 'schweb',
+      show: { env: true, mark: true, comp: false, ph: true, rot: false }, geo: null, snd: null,
+    };
+    const dF = () => S.f2 - S.f1, aF = () => Math.abs(S.f2 - S.f1), fm = () => (S.f1 + S.f2) / 2;
+    const same = () => aF() < 1e-9;
+    const near = () => !same() && aF() <= 0.3 * fm();
+    const both = () => S.A1 > 0 && S.A2 > 0;
+    const p1 = t => S.A1 * Math.sin(TAU * S.f1 * t);
+    const p2 = t => S.A2 * Math.sin(TAU * S.f2 * t);
+    const psum = t => p1(t) + p2(t);
+    // length of the sum pointer: the momentary amplitude
+    const env = t => Math.sqrt(Math.max(0, S.A1 * S.A1 + S.A2 * S.A2 + 2 * S.A1 * S.A2 * Math.cos(TAU * dF() * t)));
+    // the frequencies lie on a 0.05 Hz grid: the sum repeats after 1/gcd(f1, f2)
+    function ratio() {
+      const a = Math.round(S.f1 * 20), b = Math.round(S.f2 * 20);
+      let x = a, y = b; while (y) [x, y] = [y, x % y];
+      return x ? { T: 20 / x, r1: a / x, r2: b / x } : null;
+    }
+    const win0 = () => Math.floor(S.t / S.W + 1e-9) * S.W;
+
+    function reset() { S.t = 0; S.dirty = true; ui(true); }
+    function step(dt) { S.t += dt; S.dirty = true; }
+
+    /* ---------- drawing ---------- */
+    function draw() {
+      const { ctx, w, h } = fit(cv);
+      ctx.clearRect(0, 0, w, h);
+      const top0 = 72, px0 = 46;
+      const pw = S.show.ph && w >= 460 ? clamp(Math.round(w * 0.27), 140, 280) : 0;
+      const px1 = w - 14 - (pw ? pw + 14 : 0);
+      const avail = h - top0 - 30;
+      const ty0 = top0, ty1 = ty0 + Math.round(avail * 0.33);
+      const by0 = ty1 + 46, by1 = h - 30;
+      const t = S.t, t0 = win0(), t1 = t0 + S.W;
+      const pps = (px1 - px0) / S.W, X = tt => px0 + (tt - t0) * pps;
+      S.geo = { px0, px1, ty0, by1, t0 };
+      const Amax = Math.max(S.A1, S.A2, 0.05), Asum = Math.max(S.A1 + S.A2, 0.05);
+      const tym = (ty0 + ty1) / 2, thp = 0.42 * (ty1 - ty0);
+      const bym = (by0 + by1) / 2;
+      let bhp = 0.42 * (by1 - by0);
+      if (pw) bhp = Math.min(bhp, pw / 2 - 14);
+      const YT = v => tym - v / Amax * thp, YB = v => bym - v / Asum * bhp;
+      const nb = near() && both();
+
+      text(ctx, `t = ${fmt(t, 2)} s`, freeRight(cv, w) - 4, 28, C.ink, `italic 16px ${MATH}`, 'right');
+
+      // frames, zero lines, time grid
+      for (const [y0, y1, ym] of [[ty0, ty1, tym], [by0, by1, bym]]) {
+        ctx.strokeStyle = C.grid2; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(px0, y0 - 4); ctx.lineTo(px0, y1 + 4); ctx.stroke();
+        ctx.strokeStyle = C.mark; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(px0, ym); ctx.lineTo(px1, ym); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      const tStep = [0.1, 0.2, 0.25, 0.5, 1, 2, 5].find(s => s * pps >= 46) || 5;
+      const dec = tStep >= 1 ? 0 : tStep === 0.25 ? 2 : 1;
+      ctx.font = `12px ${BODY}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (let k = Math.ceil(t0 / tStep - 1e-9); k * tStep <= t1 + 1e-9; k++) {
+        const x = X(k * tStep);
+        ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, ty0 - 4); ctx.lineTo(x, ty1 + 4); ctx.moveTo(x, by0 - 4); ctx.lineTo(x, by1); ctx.stroke();
+        if (x > px0 + 6 && x < px1 - 34) { ctx.fillStyle = C.muted; ctx.fillText(fmt(k * tStep, dec), x, by1 + 5); }
+      }
+      text(ctx, 't / s', px1, by1 + 13, C.ink, `italic 13px ${MATH}`, 'right', 'top');
+      for (const v of [Amax, -Amax]) text(ctx, fmt(v, 1), px0 - 6, YT(v), C.muted, `12px ${BODY}`, 'right');
+      for (const v of [Asum, -Asum]) text(ctx, fmt(v, 1), px0 - 6, YB(v), C.muted, `12px ${BODY}`, 'right');
+      text(ctx, '0', px0 - 6, tym, C.muted, `12px ${BODY}`, 'right'); text(ctx, '0', px0 - 6, bym, C.muted, `12px ${BODY}`, 'right');
+
+      // titles and legends
+      const legend = (xr, y, items) => {
+        let x = xr;
+        for (const [s, col, dash] of items.slice().reverse()) {
+          ctx.font = `13px ${BODY}`; const tw = ctx.measureText(s).width;
+          text(ctx, s, x, y, C.ink, `13px ${BODY}`, 'right');
+          x -= tw + 6;
+          ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.setLineDash(dash || []);
+          ctx.beginPath(); ctx.moveTo(x - 20, y); ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]);
+          x -= 20 + 16;
+        }
+        return x;
+      };
+      const yT = ty0 - 14, yB = ty1 + 22;
+      const lx = legend(px1, yT, [[`Ψ₁: ${fmt(S.f1, 2)} Hz`, C.w1], [`Ψ₂: ${fmt(S.f2, 2)} Hz`, C.k2]]);
+      if (lx > px0 + 150) text(ctx, 'Einzelne Schwingungen', px0, yT, C.ink, `700 13px ${BODY}`, 'left');
+      const leg2 = [];
+      if (S.show.env && (nb || same())) leg2.push(['Hüllkurve', C.mark, [5, 4]]);
+      const lx2 = legend(px1, yB, leg2);
+      text(ctx, lx2 > px0 + 190 ? 'Summe Ψ = Ψ₁ + Ψ₂' : 'Summe', px0, yB, C.k1, `700 13px ${BODY}`, 'left');
+
+      // when the two are in step (loud) and against each other (quiet)
+      if (S.show.mark && nb) {
+        const a = aF(), half = 1 / (2 * a), sp = half * pps;
+        if (sp >= 26) {
+          for (let k = Math.ceil(t0 / half - 1e-9); k * half <= t1 + 1e-9; k++) {
+            const x = X(k * half), on = k % 2 === 0, col = on ? C.pos : C.neg;
+            ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.setLineDash([2, 4]);
+            ctx.beginPath(); ctx.moveTo(x, ty0 - 4); ctx.lineTo(x, by1); ctx.stroke(); ctx.setLineDash([]);
+            if (sp >= 96 && x > px0 + 40 && x < px1 - 40) {
+              text(ctx, on ? 'gleichphasig' : 'gegenphasig', x, ty0 + 2, col, `700 11px ${BODY}`);
+              text(ctx, on ? 'laut' : 'leise', x, by1 - 9, col, `700 11px ${BODY}`);
+            }
+          }
+        }
+      }
+
+      // curves: the past bright, the rest of the window faint
+      const curve = (f, Y, col, lw, dash) => {
+        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.lineJoin = 'round';
+        for (const [a, b, al] of [[t0, t, 1], [t, t1, 0.22]]) {
+          if (b <= a) continue;
+          ctx.globalAlpha = al; ctx.beginPath();
+          const n = Math.max(2, Math.ceil((b - a) * pps * 2));
+          for (let i = 0; i <= n; i++) { const tt = a + (b - a) * i / n, x = X(tt), y = Y(f(tt)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1; ctx.setLineDash([]);
+      };
+      ctx.save(); ctx.beginPath(); ctx.rect(px0, ty0 - 8, px1 - px0 + 2, by1 - ty0 + 10); ctx.clip();
+      if (S.A1 > 0) curve(p1, YT, C.w1, 2.2);
+      if (S.A2 > 0) curve(p2, YT, C.k2, 2.2);
+      if (S.show.comp) { curve(p1, YB, C.w1, 1.6, [6, 5]); curve(p2, YB, C.k2, 1.6, [6, 5]); }
+      if (S.show.env && (nb || same())) { curve(env, YB, C.mark, 1.6, [5, 4]); curve(tt => -env(tt), YB, C.mark, 1.6, [5, 4]); }
+      curve(psum, YB, C.k1, 3);
+      ctx.restore();
+
+      // one beat period
+      if (S.show.env && nb) {
+        const a = aF(), k0 = Math.ceil(t0 * a - 1e-9), ta = k0 / a, tb = (k0 + 1) / a;
+        if (tb <= t1 + 1e-9 && (tb - ta) * pps > 50) {
+          const y = YB(Asum) - 7;
+          dimLine(ctx, X(ta), y, X(tb), y, C.ink, ['T', 'S', ` = ${fmt(1 / a, 2)} s`], 1, 14);
+        }
+      }
+
+      // now
+      const xc = X(t), dot = (x, y, col, r = 4.5) => { ctx.fillStyle = col; ctx.strokeStyle = C.halo; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.fill(); };
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(xc, ty0 - 4); ctx.lineTo(xc, ty1 + 4); ctx.moveTo(xc, by0 - 4); ctx.lineTo(xc, by1); ctx.stroke();
+      if (S.A1 > 0) dot(xc, YT(p1(t)), C.w1);
+      if (S.A2 > 0) dot(xc, YT(p2(t)), C.k2);
+
+      // pointer diagram: each oscillation is a rotating pointer, the height of its tip is the displacement
+      if (pw) {
+        const cx = px1 + 14 + pw / 2, cy = bym, sc = bhp / Asum;
+        let a1 = TAU * S.f1 * t, a2 = TAU * S.f2 * t;
+        if (S.show.rot) { a2 -= a1; a1 = 0; }
+        ctx.strokeStyle = C.grid2; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+        ctx.beginPath(); ctx.arc(cx, cy, Asum * sc, 0, TAU); ctx.stroke();
+        if (Math.abs(S.A1 - S.A2) * sc > 3) { ctx.beginPath(); ctx.arc(cx, cy, Math.abs(S.A1 - S.A2) * sc, 0, TAU); ctx.stroke(); }
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(cx - Asum * sc - 8, cy); ctx.lineTo(cx + Asum * sc + 8, cy); ctx.moveTo(cx, cy - Asum * sc - 8); ctx.lineTo(cx, cy + Asum * sc + 8); ctx.stroke();
+        const v1x = S.A1 * Math.cos(a1) * sc, v1y = -S.A1 * Math.sin(a1) * sc;
+        const v2x = S.A2 * Math.cos(a2) * sc, v2y = -S.A2 * Math.sin(a2) * sc;
+        const sx = v1x + v2x, sy = v1y + v2y;
+        if (!S.show.rot) {
+          ctx.strokeStyle = C.k1; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.2; ctx.setLineDash([3, 4]);
+          ctx.beginPath(); ctx.moveTo(cx + sx, cy + sy); ctx.lineTo(xc, cy + sy); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+        }
+        if (S.A1 > 0) arrow(ctx, cx, cy, v1x, v1y, C.w1, 2.4);
+        if (S.A2 > 0) arrow(ctx, cx + v1x, cy + v1y, v2x, v2y, C.k2, 2.4);
+        arrow(ctx, cx, cy, sx, sy, C.k1, 3.4);
+        ctx.fillStyle = C.mark; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, TAU); ctx.fill();
+        text(ctx, S.show.rot ? 'Zeiger, mitgedreht' : 'Zeiger', cx, yB, C.ink, `700 13px ${BODY}`);
+        if (S.show.rot) text(ctx, 'Länge = Amplitude', cx, Math.min(h - 12, cy + Asum * sc + 20), C.muted, `12px ${BODY}`);
+        // how loud: the intensity goes with the square of the amplitude
+        if (same() || nb) {
+          const lx0 = px1 + 22, lx1 = w - 22, ly = tym + 6, e = env(t) / Asum;
+          text(ctx, 'Intensität ∝ A²', lx0, ty0 + 6, C.ink, `700 13px ${BODY}`, 'left');
+          ctx.fillStyle = C.grid; ctx.fillRect(lx0, ly - 8, lx1 - lx0, 16);
+          ctx.fillStyle = C.k1; ctx.fillRect(lx0, ly - 8, (lx1 - lx0) * e * e, 16);
+          ctx.strokeStyle = C.grid2; ctx.lineWidth = 1; ctx.strokeRect(lx0 + 0.5, ly - 7.5, lx1 - lx0 - 1, 15);
+          text(ctx, `A = ${fmt(env(t), 2)}`, lx0, ly + 22, C.muted, `12px ${BODY}`, 'left');
+        }
+      }
+      dot(xc, YB(psum(t)), C.k1, 5.5);
+    }
+
+    /* ---------- click or drag in the picture: jump in time ---------- */
+    let drag = false, tA0 = 0;
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const inside = (x, y) => { const g = S.geo; return g && x >= g.px0 - 10 && x <= g.px1 + 10 && y >= g.ty0 - 16 && y <= g.by1 + 10; };
+    function move(x) {
+      const g = S.geo;
+      S.t = Math.max(0, tA0 + clamp((x - g.px0) / (g.px1 - g.px0), 0, 0.9999) * S.W);
+      if (S.run) { S.run = false; syncPlay('s'); }
+      S.dirty = true; ui(false);
+    }
+    cv.addEventListener('pointerdown', e => {
+      const [x, y] = pos(e); if (!inside(x, y)) return;
+      drag = true; tA0 = S.geo.t0;
+      try { cv.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+      move(x);
+    });
+    cv.addEventListener('pointermove', e => {
+      const [x, y] = pos(e);
+      if (drag) { move(x); return; }
+      cv.style.cursor = inside(x, y) ? 'ew-resize' : '';
+    });
+    const end = () => { drag = false; };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+
+    /* ---------- sound: two sine tones near 440 Hz with the same difference as in the picture ---------- */
+    function audioList() {
+      let fa;
+      if (near() || same()) { const o = dF() / 2; fa = [440 - o, 440 + o]; }
+      else { const k = 440 / fm(); fa = [S.f1 * k, S.f2 * k]; }
+      return [{ f: fa[0], a: 0.16 * S.A1 }, { f: fa[1], a: 0.16 * S.A2 }];
+    }
+    function sndNote() {
+      const L = audioList(), a = aF();
+      let s;
+      if (!AU.ok()) s = 'Dieser Browser kann keinen Ton erzeugen.';
+      else if (same()) s = 'Zwei gleiche Töne bei 440 Hz (Kammerton a). Die Lautstärke bleibt gleich.';
+      else if (near()) s = `Zwei Sinustöne bei ${fmt(L[0].f, 2)} Hz und ${fmt(L[1].f, 2)} Hz, nahe am Kammerton a. Sie unterscheiden sich wie im Bild um ${fmt(a, 2)} Hz. Darum schwillt der Ton ${fmt(a, 2)}-mal pro Sekunde an und ab. Bei Tempo 1× laufen Bild und Ton im gleichen Takt.`;
+      else s = `Zwei Töne im selben Verhältnis wie im Bild, nur höher: ${fmt(L[0].f, 0)} Hz und ${fmt(L[1].f, 0)} Hz. Man hört zwei verschiedene Töne zusammen, aber keine Schwebung.`;
+      $('#s-sndNote').textContent = s + (AU.ok() ? ' Nicht zu laut stellen.' : '');
+    }
+    function sndBtn() { const b = $('#s-snd'); b.setAttribute('aria-pressed', String(!!S.snd)); b.textContent = S.snd ? 'Ton ausschalten' : 'Ton einschalten'; }
+    function sndSync() { if (S.snd) S.snd.set(audioList()); sndNote(); }
+    $('#s-snd').addEventListener('click', () => {
+      if (S.snd) { S.snd.stop(); S.snd = null; }
+      else S.snd = AU.hold(audioList());
+      sndBtn(); sndNote();
+    });
+    function leave() { if (S.snd) { S.snd.stop(); S.snd = null; sndBtn(); } }
+
+    /* ---------- panel ---------- */
+    let lastKey = '';
+    function ui(force) {
+      const nb = near() || same(), R = ratio();
+      const rows = [
+        ['Frequenz <span class="m">f<sub>1</sub></span>', 'Hz', fmt(S.f1, 2)],
+        ['Frequenz <span class="m">f<sub>2</sub></span>', 'Hz', fmt(S.f2, 2)],
+        ['Mittlere Frequenz <span class="m">f<sub>m</sub> = (f<sub>1</sub> + f<sub>2</sub>)/2</span>', 'Hz', fmt(fm(), 3)],
+        ['Schwebungsfrequenz <span class="m">f<sub>S</sub> = |f<sub>1</sub> − f<sub>2</sub>|</span>', 'Hz', near() ? fmt(aF(), 2) : same() ? '0' : '—'],
+        ['Schwebungsperiode <span class="m">T<sub>S</sub> = 1/f<sub>S</sub></span>', 's', near() ? fmt(1 / aF(), 2) : same() ? '∞' : '—'],
+      ];
+      if (!nb && R) rows.push(['Periode der Summe', 's', fmt(R.T, 2)]);
+      rows.push(
+        ['Grösste Amplitude <span class="m">A<sub>1</sub> + A<sub>2</sub></span>', '', fmt(S.A1 + S.A2, 2)],
+        ['Kleinste Amplitude <span class="m">|A<sub>1</sub> − A<sub>2</sub>|</span>', '', near() ? fmt(Math.abs(S.A1 - S.A2), 2) : same() ? fmt(S.A1 + S.A2, 2) : '—'],
+        ['Zeit <span class="m">t</span>', 's', fmt(S.t, 2)],
+        ['<span class="t-acc">Auslenkung jetzt</span>, <span class="m">Ψ = Ψ<sub>1</sub> + Ψ<sub>2</sub></span>', '', fmt(psum(S.t), 2)],
+        ['Amplitude jetzt (Hüllkurve)', '', nb ? fmt(env(S.t), 2) : '—'],
+      );
+      setHTML($('#s-num'), tableRows(rows));
+      if (force) {
+        $('#s-f1Out').textContent = fmt(S.f1, 2) + ' Hz'; $('#s-f2Out').textContent = fmt(S.f2, 2) + ' Hz';
+        $('#s-A1Out').textContent = fmt(S.A1, 2); $('#s-A2Out').textContent = fmt(S.A2, 2);
+        $$('[data-sp]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sp === S.preset)));
+        writeEq(); sndNote();
+      }
+      explain();
+    }
+
+    function explain() {
+      const pill = S.run ? 'Läuft' : 'Pause', ps = S.run ? 'on' : 'end';
+      const f1 = `<span class="m">f<sub>1</sub></span> = ${fmt(S.f1, 2)} Hz`, f2 = `<span class="m">f<sub>2</sub></span> = ${fmt(S.f2, 2)} Hz`;
+      let title, txt;
+      if (!S.A1 && !S.A2) { title = 'Keine Schwingung'; txt = 'Beide Amplituden sind null. Stelle mindestens eine grösser als null.'; }
+      else if (!both()) {
+        title = 'Nur eine Schwingung';
+        txt = `Schwingung ${S.A1 > 0 ? 1 : 2} schwingt allein, gleichmässig mit ${S.A1 > 0 ? f1 : f2}. Für eine Schwebung braucht es zwei Schwingungen. Stelle beide Amplituden grösser als null.`;
+      } else if (same()) {
+        title = 'Gleiche Frequenz: keine Schwebung';
+        txt = `Beide schwingen mit ${fmt(S.f1, 2)} Hz und bleiben immer im Gleichtakt. Die Summe ist eine einzige Schwingung mit der festen Amplitude <span class="m">A<sub>1</sub> + A<sub>2</sub></span> = ${fmt(S.A1 + S.A2, 2)}. Die Lautstärke schwankt nicht. So stimmt man ein Instrument: Man dreht, bis die Schwebung verschwindet.`;
+      } else if (near()) {
+        const c = Math.cos(TAU * dF() * S.t);
+        const now = c > 0.85 ? 'Gerade schwingen beide fast im Gleichtakt: Die Summe ist gross.' : c < -0.85 ? 'Gerade schwingen sie gegeneinander: Die Summe ist klein.' : 'Gerade verschieben sie sich gegeneinander.';
+        title = 'Schwebung';
+        txt = `${f1} und ${f2} unterscheiden sich nur wenig. Die beiden Schwingungen laufen deshalb langsam gegeneinander: mal im Gleichtakt, dann verstärken sie sich, mal im Gegentakt, dann löschen sie sich ${S.A1 === S.A2 ? '' : 'teilweise '}aus. Die Amplitude der Summe schwankt mit der Schwebungsfrequenz <span class="m">f<sub>S</sub> = |f<sub>1</sub> − f<sub>2</sub>|</span> = ${fmt(aF(), 2)} Hz, also alle ${fmt(1 / aF(), 2)} s. ${now}` +
+          (S.A1 !== S.A2 ? ` Weil <span class="m">A<sub>1</sub> ≠ A<sub>2</sub></span>, wird es nie ganz still: Die kleinste Amplitude ist <span class="m">|A<sub>1</sub> − A<sub>2</sub>|</span> = ${fmt(Math.abs(S.A1 - S.A2), 2)}.` : '');
+      } else {
+        const R = ratio();
+        title = 'Verschiedene Frequenzen, keine Schwebung';
+        txt = `${f1} und ${f2} liegen weit auseinander. Die Summe ist dann keine Schwingung mit langsam schwankender Amplitude, sondern hat eine neue, kompliziertere Form, wie auf der Folie.` +
+          (R && R.T <= 20 ? ` Sie wiederholt sich alle ${fmt(R.T, 2)} s, weil <span class="m">f<sub>1</sub> : f<sub>2</sub></span> = ${R.r1} : ${R.r2}.` : '') +
+          ' Eine Schwebung entsteht nur, wenn die Frequenzen nahe beieinander liegen.';
+      }
+      const key = pill + title + txt;
+      if (key === lastKey) return;
+      lastKey = key;
+      const pe = $('#s-pill'); pe.textContent = pill; pe.dataset.state = ps;
+      $('#s-eTitle').textContent = title; $('#s-eText').innerHTML = txt;
+    }
+
+    function writeEq() {
+      const vals = near()
+        ? `Mit den Einstellungen: <span class="m">f<sub>m</sub></span> = ${fmt(fm(), 3)} Hz, <span class="m">f<sub>S</sub></span> = ${fmt(aF(), 2)} Hz, <span class="m">T<sub>S</sub></span> = ${fmt(1 / aF(), 2)} s. In einer Schwebungsperiode schwingt die Summe etwa ${fmt(fm() / aF(), 1)}-mal.`
+        : same() ? 'Mit den Einstellungen: gleiche Frequenzen, also <span class="m">f<sub>S</sub></span> = 0. Keine Schwebung.'
+          : `Mit den Einstellungen: Die Frequenzen liegen zu weit auseinander (<span class="m">|f<sub>1</sub> − f<sub>2</sub>|</span> = ${fmt(aF(), 2)} Hz bei <span class="m">f<sub>m</sub></span> = ${fmt(fm(), 2)} Hz). Die Formel gilt zwar, aber Hüllkurve und Träger lassen sich nicht mehr trennen.`;
+      const h = '<p class="note">Zwei Schwingungen am selben Ort addieren sich (Superposition):</p>' +
+        eqs(['Ψ = A<sub>1</sub> sin(2π f<sub>1</sub> t) + A<sub>2</sub> sin(2π f<sub>2</sub> t)']) +
+        '<p class="note">Mit gleichen Amplituden <span class="m">A<sub>1</sub> = A<sub>2</sub> = A</span> und dem Additionstheorem wird daraus ein Produkt:</p>' +
+        eqs(['Ψ = 2A cos(π (f<sub>1</sub> − f<sub>2</sub>) t) · sin(2π f<sub>m</sub> t)']) +
+        eqs(['2A cos(π (f<sub>1</sub> − f<sub>2</sub>) t)', 'langsam: Hüllkurve'], ['sin(2π f<sub>m</sub> t)', 'schnell: Träger'], ['f<sub>m</sub> = (f<sub>1</sub> + f<sub>2</sub>)/2', 'mittlere Frequenz']) +
+        eqs(['f<sub>S</sub> = |f<sub>1</sub> − f<sub>2</sub>|', 'Schwebungsfrequenz'], ['T<sub>S</sub> = 1 / f<sub>S</sub>', 'Schwebungsperiode']) +
+        `<p class="optnote">${vals}</p>` +
+        '<p class="note">Bedingung: <span class="m">f<sub>1</sub> ≈ f<sub>2</sub></span>. Man hört dann einen Ton der Frequenz <span class="m">f<sub>m</sub></span>, dessen Lautstärke mit <span class="m">f<sub>S</sub></span> an- und abschwillt. Die Intensität geht mit dem Quadrat der Amplitude.</p>';
+      setHTML($('#s-eq'), h);
+    }
+
+    function writeTheory() {
+      const h = `<section class="group" style="border-top:0;padding-top:0" aria-labelledby="s-h-d1"><h3 id="s-h-d1">Woher die Schwebung kommt</h3>` +
+        stepBox(1, `<p><b>Überlagerung an einem Ort.</b> Zwei Schallwellen kommen am Ohr an. Dort schwingt die Luft mit der Summe der beiden Auslenkungen:</p>${eqn('Ψ(t) = A sin(2π f<sub>1</sub> t) + A sin(2π f<sub>2</sub> t)')}<p>Das ist dieselbe Überlagerung wie bei der Interferenz, nur mit verschiedenen Frequenzen. Darum ist das Muster nicht im Raum fest, sondern ändert sich mit der Zeit.</p>`) +
+        stepBox(2, `<p><b>Additionstheorem.</b> Für zwei Sinusfunktionen gilt</p>${eqn('sin a + sin b = 2 cos((a − b)/2) · sin((a + b)/2)')}<p>Mit <span class="m">a = 2π f<sub>1</sub> t</span> und <span class="m">b = 2π f<sub>2</sub> t</span>:</p>${eqn('Ψ(t) = 2A cos(π (f<sub>1</sub> − f<sub>2</sub>) t) · sin(π (f<sub>1</sub> + f<sub>2</sub>) t)')}`) +
+        stepBox(3, `<p><b>Zwei Faktoren, zwei Zeitskalen.</b> Ist <span class="m">f<sub>1</sub> ≈ f<sub>2</sub></span>, dann schwingt der zweite Faktor schnell mit der mittleren Frequenz <span class="m">f<sub>m</sub> = (f<sub>1</sub> + f<sub>2</sub>)/2</span>. Das ist der Ton, den man hört. Der erste Faktor ändert sich nur langsam. Er wirkt wie eine Amplitude, die sich mit der Zeit ändert: die Hüllkurve.</p>`) +
+        stepBox(4, `<p><b>Warum <span class="m">f<sub>S</sub> = |f<sub>1</sub> − f<sub>2</sub>|</span> und nicht die Hälfte?</b> Die Hüllkurve <span class="m">cos(π (f<sub>1</sub> − f<sub>2</sub>) t)</span> hat die Periode <span class="m">2/|f<sub>1</sub> − f<sub>2</sub>|</span>. Laut ist es aber bei jedem Extremwert, bei +1 und bei −1, also zweimal pro Periode. Man hört deshalb <span class="m">|f<sub>1</sub> − f<sub>2</sub>|</span> Schwebungen pro Sekunde.</p>`) +
+        stepBox(5, `<p><b>Zeigerbild, auch für ungleiche Amplituden.</b> Jede Schwingung ist ein Zeiger, der sich mit <span class="m">2π f</span> dreht. Zeiger 2 dreht sich gegenüber Zeiger 1 einmal pro <span class="m">T<sub>S</sub></span> herum. Zeigen beide in dieselbe Richtung, ist der Summenzeiger <span class="m">A<sub>1</sub> + A<sub>2</sub></span> lang, zeigen sie entgegengesetzt, nur <span class="m">|A<sub>1</sub> − A<sub>2</sub>|</span>. Allgemein ist die Amplitude</p>${eqn('A(t) = √(A<sub>1</sub>² + A<sub>2</sub>² + 2 A<sub>1</sub> A<sub>2</sub> cos(2π (f<sub>2</sub> − f<sub>1</sub>) t))')}<p>Schalte „Zeiger mitdrehen“ ein: Dann steht Zeiger 1 still, und man sieht nur noch die langsame Drehung von Zeiger 2.</p>`) +
+        stepBox(6, `<p><b>Wofür man das braucht.</b> Beim Stimmen eines Instruments hört man die Schwebung zwischen zwei Saiten und dreht, bis sie verschwindet. In der Doppler-Sonographie überlagert das Gerät den ausgesandten und den am Blut reflektierten Ultraschall. Die Schwebungsfrequenz ist genau die Doppler-Verschiebung, typisch einige kHz. Man kann sie hören. Mehr dazu auf Seite 3.</p>`) +
+        '</section>';
+      $('#s-dglBox').innerHTML = h;
+    }
+
+    function writeTry() {
+      const T = [
+        ['Folie: <span class="m">f<sub>2</sub> = 2 f<sub>1</sub></span>. Ist das eine Schwebung?', 'Nein. Wähle „Folie“: Die Summe hat eine neue Form, die sich alle 2 s wiederholt (die Periode der langsameren Schwingung). Ihre Amplitude schwillt aber nicht langsam an und ab. Eine Schwebung braucht zwei Frequenzen, die nahe beieinander liegen.'],
+        ['Zwei Gitarrensaiten klingen mit 440 Hz und 442 Hz. Wie oft pro Sekunde wird der Ton laut?', 'Zweimal: <span class="m">f<sub>S</sub> = |442 Hz − 440 Hz|</span> = 2 Hz. Man hört einen Ton von 441 Hz, dessen Lautstärke zweimal pro Sekunde an- und abschwillt. Zum Nachhören: <span class="m">f<sub>1</sub></span> = 8 Hz, <span class="m">f<sub>2</sub></span> = 10 Hz einstellen und den Ton einschalten. Er liegt dann bei 439 Hz und 441 Hz, der Unterschied ist wieder 2 Hz.'],
+        ['Schiebe <span class="m">f<sub>2</sub></span> langsam auf <span class="m">f<sub>1</sub></span> zu. Was passiert mit der Schwebung?', 'Sie wird langsamer, <span class="m">T<sub>S</sub> = 1/|f<sub>1</sub> − f<sub>2</sub>|</span> wird länger. Bei <span class="m">f<sub>1</sub> = f<sub>2</sub></span> verschwindet sie ganz. So stimmt man nach Gehör.'],
+        ['Warum ist <span class="m">f<sub>S</sub> = |f<sub>1</sub> − f<sub>2</sub>|</span> und nicht die Hälfte davon, obwohl in der Formel <span class="m">cos(π (f<sub>1</sub> − f<sub>2</sub>) t)</span> steht?', 'Weil es bei <span class="m">+1</span> und bei <span class="m">−1</span> dieses Faktors laut ist. Im Bild: Die gestrichelte Hüllkurve hat oben und unten je einen Bauch. Von einem lauten Moment zum nächsten vergeht <span class="m">T<sub>S</sub> = 1/|f<sub>1</sub> − f<sub>2</sub>|</span>.'],
+        ['„Ungleiche Amplituden“: Wird es noch ganz leise?', 'Nein. Im Gegentakt bleibt <span class="m">|A<sub>1</sub> − A<sub>2</sub>|</span> = 0.5 übrig. Im Zeigerdiagramm ist der grüne Summenzeiger nie kürzer als der Unterschied der beiden Zeiger.'],
+        ['Welche Tonhöhe hört man bei einer Schwebung?', 'Die mittlere Frequenz <span class="m">f<sub>m</sub> = (f<sub>1</sub> + f<sub>2</sub>)/2</span>. Zähle im Bild die Schwingungen der grünen Summe in einer Sekunde: Bei 4 Hz und 4.5 Hz sind es 4.25.'],
+        ['Schalte „Zeiger mitdrehen“ ein. Wie lange braucht Zeiger 2 für eine Runde um Zeiger 1?', 'Genau eine Schwebungsperiode <span class="m">T<sub>S</sub></span>. Er dreht sich gegenüber Zeiger 1 mit der Differenzfrequenz <span class="m">f<sub>2</sub> − f<sub>1</sub></span>.'],
+      ];
+      $('#s-try').innerHTML = detailsList(T);
+      $('#s-foot').innerHTML = 'Gezeigt wird die Auslenkung an einem festen Ort, zum Beispiel der Luftdruck am Ohr, über der Zeit. Die Frequenzen im Bild sind klein, damit man die Schwingungen sieht. Echte Töne liegen bei Hunderten von Hertz. Für das Anhören werden die Töne darum nach oben verschoben, der Frequenzunterschied bleibt gleich. Beide Schwingungen starten bei <span class="m">t = 0</span> im Gleichtakt.';
+    }
+
+    /* ---------- inputs ---------- */
+    function syncCtrls() {
+      $('#s-f1').value = S.f1; $('#s-f2').value = S.f2; $('#s-A1').value = S.A1; $('#s-A2').value = S.A2;
+      $$('input[name="s-win"]').forEach(r => { r.checked = +r.value === S.W; });
+    }
+    function changed() { S.preset = null; sndSync(); S.dirty = true; ui(true); }
+    [['s-f1', 'f1'], ['s-f2', 'f2'], ['s-A1', 'A1'], ['s-A2', 'A2']].forEach(([id, k]) => $('#' + id).addEventListener('input', e => { S[k] = +e.target.value; changed(); }));
+    $$('input[name="s-win"]').forEach(r => r.addEventListener('change', () => { S.W = +r.value; S.dirty = true; }));
+    $$('input[name="s-tempo"]').forEach(r => r.addEventListener('change', () => { S.tempo = +r.value; }));
+    [['s-env', 'env'], ['s-mark', 'mark'], ['s-comp', 'comp'], ['s-ph', 'ph'], ['s-rot', 'rot']].forEach(([id, k]) => $('#' + id).addEventListener('change', e => { S.show[k] = e.target.checked; S.dirty = true; }));
+    $$('[data-sp]').forEach(btn => btn.addEventListener('click', () => {
+      Object.assign(S, PRE[btn.dataset.sp]); S.preset = btn.dataset.sp; S.t = 0;
+      syncCtrls(); sndSync();
+      S.run = !REDUCED; syncPlay('s'); S.dirty = true; ui(true);
+    }));
+
+    writeTry(); writeTheory(); syncCtrls();
+    return { S, draw, step, ui, reset, leave, init: () => ui(true) };
+  })();
+
+  /* =====================================================================
+     Seite 2: Beugung. Eine ebene Welle läuft von links auf eine Wand mit einem oder zwei Spalten.
+     Hinter der Wand: Huygens-Fresnel, jeder Spalt ist mit Punktquellen besetzt, deren Kreiswellen
+     auf der Grafikkarte für jedes Pixel addiert werden. Rechts ein Schirm am Bildrand: dieselbe Summe, zeitlich gemittelt.
+     ===================================================================== */
+  PG.b = (() => {
+    const box = $('#b-v3'), glc = $('#b-gl'), ov = $('#b-ov'), gsel = $('#b-gsel');
+    const PRE = {
+      einzel: { sc: 'einzel', lam: 1, d1: 3 },
+      doppel: { sc: 'doppel', lam: 1, b: 3, d2: 0.4 },
+      eng: { sc: 'einzel', lam: 1.5, d1: 1 },
+      breit: { sc: 'einzel', lam: 0.5, d1: 3.5 },
+    };
+    const S = {
+      sc: 'einzel', lam: 1, d1: 3, d2: 0.4, b: 3, n: 1, mode: 'psi', ph: 0, run: true, tempo: 1, dirty: true, preset: 'einzel',
+      show: { max: true, min: false, ds: true, src: false, comp: true }, fail: '', far: true,
+    };
+    const isE = () => S.sc === 'einzel';
+    const D = () => isE() ? S.d1 : S.d2;
+    const centres = () => isE() ? [0] : [S.b / 2, -S.b / 2];
+    const Lg = () => isE() ? S.d1 : S.b;                 // the length in Δs = d sin α or Δs = b sin β
+    const ang = () => isE() ? 'α' : 'β';
+    const NMAX = 64;
+    const nSrc = () => clamp(Math.ceil(4 * D() / S.lam), 3, NMAX);
+    // the screen at distance Lcm behind the wall: time-averaged intensity of the same Huygens sum as in the picture.
+    // Row i lies at height y0 − i·dy (cm). I: the sum; E: (|u1| + |u2|)², the envelope of the double slit. Both scaled to max E = 1.
+    let scrKey = '', scr = null;
+    function screenI(Lcm, nR, dy, y0) {
+      const cs = centres(), dd = D(), N = nSrc(), ds = dd / N, k = TAU / S.lam;
+      const key = [S.sc, S.lam, dd, S.b, N, Lcm.toFixed(4), nR, dy.toFixed(5), y0.toFixed(4)].join('|');
+      if (key === scrKey) return scr;
+      const I = new Float32Array(nR), E = new Float32Array(nR);
+      let mx = 1e-12;
+      for (let i = 0; i < nR; i++) {
+        const py = y0 - i * dy;
+        let tr = 0, ti = 0, m = 0;
+        for (const c of cs) {
+          let re = 0, im = 0;
+          for (let j = 0; j < N; j++) {
+            const r = Math.max(Math.hypot(Lcm, py - (c - dd / 2 + (j + 0.5) * ds)), 0.2 * S.lam);
+            const g = ds * (0.5 + 0.5 * Lcm / r) / Math.sqrt(S.lam * r), a = k * r;
+            re += g * Math.cos(a); im += g * Math.sin(a);
+          }
+          tr += re; ti += im; m += Math.hypot(re, im);
+        }
+        I[i] = tr * tr + ti * ti; E[i] = m * m; if (E[i] > mx) mx = E[i];
+      }
+      for (let i = 0; i < nR; i++) { I[i] /= mx; E[i] /= mx; }
+      scrKey = key; scr = { I, E };
+      return scr;
+    }
+    // directions as sin of the angle. Single slit: minima at n λ/d. The slide puts the side maxima at (n + ½) λ/d (sMaxF);
+    // they really lie a little further in, where tan x = x with x = π d sin α / λ (sMax). Double slit: maxima at n λ/b, minima at (n + ½) λ/b.
+    const XN = [0, 1.4303, 2.4590, 3.4709, 4.4774];
+    const xn = n => n < XN.length ? XN[n] : n + 0.5 - 1 / (Math.PI * Math.PI * (n + 0.5));
+    const sMaxF = n => n === 0 ? 0 : isE() ? (n + 0.5) * S.lam / S.d1 : n * S.lam / S.b;
+    const sMax = n => n === 0 ? 0 : isE() ? xn(n) * S.lam / S.d1 : n * S.lam / S.b;
+    const sMin = n => isE() ? n * S.lam / S.d1 : (n + 0.5) * S.lam / S.b;
+    const deg = s => Math.asin(s) * DEG;
+    const nMax = () => { let k = 0; while (sMax(k + 1) < 1 - 1e-9) k++; return k; };
+
+    /* ---------- the water, per pixel on the graphics card ---------- */
+    const VS = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
+    const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec4 uA;      // world position in cm = uA.xy + gl_FragCoord.xy * uA.zw
+uniform vec4 uRect;   // the water in device pixels: x0, y0, x1, y1
+uniform vec4 uSl;     // slit centres y1, y2, slit width d, number of slits
+uniform float uK, uLam, uPh, uN, uMode, uR0, uComp;
+uniform vec3 uC1, uC2, uC3;
+const int MAXN = 64;
+void main() {
+  vec2 fc = gl_FragCoord.xy;
+  if (fc.x < uRect.x || fc.x > uRect.z || fc.y < uRect.y || fc.y > uRect.w) { gl_FragColor = vec4(0.0); return; }
+  vec2 p = uA.xy + fc * uA.zw;
+  vec2 u = vec2(0.0);          // complex amplitude
+  float g = 1.0;
+  if (p.x < 0.0) {
+    float a = uK * p.x;
+    u = vec2(cos(a), sin(a));    // incoming plane wave
+  } else {
+    float ds = uSl.z / uN;
+    for (int s = 0; s < 2; s++) {
+      if (float(s) > uSl.w - 0.5) break;
+      float yc = (s == 0) ? uSl.x : uSl.y;
+      for (int i = 0; i < MAXN; i++) {
+        if (float(i) > uN - 0.5) break;
+        vec2 d = p - vec2(0.0, yc - 0.5 * uSl.z + (float(i) + 0.5) * ds);
+        float r = max(length(d), 0.2 * uLam);
+        float a = uK * r - 0.7853982;
+        u += (ds * (0.5 + 0.5 * p.x / r) / sqrt(uLam * r)) * vec2(cos(a), sin(a));
+      }
+    }
+    if (uComp > 0.5) g = sqrt(1.0 + length(p) / uR0);
+  }
+  vec3 col;
+  if (uMode < 0.5) {
+    float v = (u.x * cos(uPh) + u.y * sin(uPh)) * g;
+    v = v / (1.0 + 0.3 * abs(v));
+    col = mix(uC1, uC2, clamp(0.5 + 0.55 * v, 0.0, 1.0));
+    col = mix(col, uC3, 0.6 * smoothstep(0.45, 0.85, v));
+  } else {
+    float q = 1.0 - exp(-1.5 * length(u) * g);   // by the amplitude, so that the weak side maxima still show
+    col = mix(uC1 * 0.55, uC2, q);
+    col = mix(col, uC3, 0.7 * smoothstep(0.55, 0.95, q));
+  }
+  gl_FragColor = vec4(col, 1.0);
+}`;
+    let gl = null, prog = null;
+    const loc = {};
+    function setupGL() {
+      if (gl) return true;
+      if (S.fail) return false;
+      try { gl = glc.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false }) || glc.getContext('experimental-webgl'); } catch (e) { gl = null; }
+      if (!gl) { S.fail = 'Dieser Browser kann die Wellenwanne nicht zeichnen, WebGL fehlt oder ist ausgeschaltet. Der Schirm rechts und alle Werte stimmen trotzdem.'; return false; }
+      const sh = (type, src) => {
+        const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+        if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
+        return o;
+      };
+      try {
+        prog = gl.createProgram();
+        gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      } catch (e) {
+        console.error(e); gl = null;
+        S.fail = 'Die Wellenwanne konnte nicht gezeichnet werden (Fehler der Grafikkarte). Der Schirm rechts und alle Werte stimmen trotzdem.';
+        return false;
+      }
+      gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+      for (const n of ['uA', 'uRect', 'uSl', 'uK', 'uLam', 'uPh', 'uN', 'uMode', 'uR0', 'uComp', 'uC1', 'uC2', 'uC3']) loc[n] = gl.getUniformLocation(prog, n);
+      return true;
+    }
+    glc.addEventListener('webglcontextlost', e => {
+      e.preventDefault(); gl = null;
+      S.fail = 'Die Grafikkarte hat die Wellenwanne verworfen. Lade die Seite neu.'; S.dirty = true;
+    });
+
+    function reset() { S.ph = 0; S.dirty = true; ui(true); }
+    function step(dt) { S.ph = (S.ph + TAU * dt) % TAU; if (S.mode === 'psi') S.dirty = true; }
+
+    // words wrapped into lines no wider than maxW
+    function wrapText(ctx, s, x, y, maxW, lh, col, font) {
+      ctx.font = font;
+      const words = s.split(' '), lines = [];
+      let line = '';
+      for (const wd of words) { const t = line ? line + ' ' + wd : wd; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = wd; } else line = t; }
+      if (line) lines.push(line);
+      lines.forEach((l, i) => text(ctx, l, x, y + (i - (lines.length - 1) / 2) * lh, col, font));
+    }
+
+    /* ---------- drawing ---------- */
+    function draw() {
+      const rc = box.getBoundingClientRect(), w = rc.width, h = rc.height;
+      if (w < 4 || h < 4) return;
+      const ym = h / 2, s = h / 24, bx = clamp(Math.round(w * 0.15), 44, 150);
+      const gw = Math.round(clamp(w - bx - 1.4 * ym, 110, Math.max(110, Math.min(0.42 * w, 420))));
+      const fx1 = w - gw;
+      const X = x => bx + x * s, Y = y => ym - y * s;
+      const cs = centres(), dd = D();
+      gsel.style.left = Math.max(118, Math.round(fx1 / 2 - 90)) + 'px';
+
+      const ok = setupGL();
+      if (ok) {
+        const nT = nSrc() * cs.length, q = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.4e6 * clamp(40 / nT, 0.4, 1) / Math.max(1, fx1 * h)));
+        const W = Math.max(1, Math.round(w * q)), H = Math.max(1, Math.round(h * q));
+        if (glc.width !== W || glc.height !== H) { glc.width = W; glc.height = H; }
+        gl.viewport(0, 0, W, H);
+        const k = 1 / (s * q);
+        gl.uniform4f(loc.uA, -bx / s, -(h - ym) / s, k, k);
+        gl.uniform4f(loc.uRect, 0, 0, fx1 * q, H);
+        gl.uniform4f(loc.uSl, cs[0], cs.length > 1 ? cs[1] : cs[0], dd, cs.length);
+        gl.uniform1f(loc.uK, TAU / S.lam); gl.uniform1f(loc.uLam, S.lam); gl.uniform1f(loc.uPh, S.ph);
+        gl.uniform1f(loc.uN, nSrc()); gl.uniform1f(loc.uMode, S.mode === 'psi' ? 0 : 1);
+        gl.uniform1f(loc.uR0, Math.max((cs.length * dd) ** 2 / S.lam, 0.5 * S.lam)); gl.uniform1f(loc.uComp, S.show.comp ? 1 : 0);
+        const c3 = key => RGB[key].map(v => v / 255);
+        gl.uniform3fv(loc.uC1, c3('sea1')); gl.uniform3fv(loc.uC2, c3('sea2')); gl.uniform3fv(loc.uC3, c3('sky'));
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      const { ctx } = fit(ov);
+      ctx.clearRect(0, 0, w, h);
+      if (!ok) {
+        ctx.fillStyle = C.floor; ctx.fillRect(0, 0, fx1, h);
+        wrapText(ctx, S.fail, fx1 / 2, h / 2, Math.min(360, fx1 - 40), 20, C.ink, `15px ${BODY}`);
+      }
+
+      // the wall with its openings
+      const th = Math.max(6, 0.32 * s);
+      const open = cs.map(c => [Y(c + dd / 2), Y(c - dd / 2)]).sort((a, b) => a[0] - b[0]);
+      ctx.fillStyle = C.block; ctx.strokeStyle = C.blockedge; ctx.lineWidth = 1.2;
+      const wall = (y0, y1) => { if (y1 - y0 < 0.5) return; ctx.fillRect(bx - th / 2, y0, th, y1 - y0); ctx.strokeRect(bx - th / 2 + 0.5, y0 + 0.5, th - 1, y1 - y0 - 1); };
+      let yPrev = -2;
+      for (const [a, b] of open) { wall(yPrev, a); yPrev = b; }
+      wall(yPrev, h + 2);
+
+      // Huygens sources in the openings
+      if (S.show.src) {
+        const N = nSrc(), dy = dd / N, every = dy * s < 4 ? 2 : 1;
+        for (const c of cs) for (let i = 0; i < N; i += every) {
+          const y = Y(c - dd / 2 + (i + 0.5) * dy);
+          ctx.fillStyle = C.sky; ctx.strokeStyle = C.sea1; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(bx, y, 2.6, 0, TAU); ctx.fill(); ctx.stroke();
+        }
+      }
+
+      // incoming plane wave: direction and wavelength
+      if (bx >= 70) {
+        arrow(ctx, 12, h - 22, bx - th - 26, 0, C.kvec, 2.6);
+        text(ctx, 'ebene Welle', (bx - th) / 2, h - 40, C.ink, `700 12px ${BODY}`);
+      }
+      if (S.mode === 'psi' && ok) {
+        const k = TAU / S.lam, m = Math.floor((k * -0.15 - S.ph) / TAU), x2 = (S.ph + TAU * m) / k, x1 = x2 - S.lam;
+        if (X(x1) > 8) dimLine(ctx, X(x1), 84, X(x2), 84, C.ink, 'λ', 1);
+      }
+
+      // size of the opening
+      const dimV = (x, yTop, yBot, lab, side) => {
+        if (yBot - yTop >= 12) dimLine(ctx, x, yTop, x, yBot, C.ink, lab, side);
+        else text(ctx, lab, x + side * -12, (yTop + yBot) / 2, C.ink, `italic 15px ${MATH}`);
+      };
+      if (isE()) dimV(bx - th / 2 - 12, Y(dd / 2), Y(-dd / 2), 'd', -1);
+      else {
+        dimV(bx - th / 2 - 12, Y(S.b / 2), Y(-S.b / 2), 'b', -1);
+        dimV(bx + th / 2 + 10, Y(S.b / 2 + dd / 2), Y(S.b / 2 - dd / 2), 'd', 1);
+      }
+
+      // the screen at the right edge: computed first, so that rays and marks point at the maxima that really arrive there
+      const gx0 = fx1 + 4, gx1 = w - 18, GX = I => gx0 + Math.min(I, 1.04) * (gx1 - gx0);
+      const nR = Math.max(80, Math.round(h / 1.5)), dyPx = h / (nR - 1);
+      // Fresnel number: above about ½ the screen is too close for the far-field directions of the slide
+      const Lcm = (fx1 - bx) / s, far = dd * dd / (4 * Lcm * S.lam) <= 0.5;
+      S.far = far;
+      const sc = screenI(Lcm, nR, dyPx / s, ym / s), Iat = y => { const f = clamp(y / dyPx, 0, nR - 1), i = Math.min(nR - 2, Math.floor(f)); return sc.I[i] + (sc.I[i + 1] - sc.I[i]) * (f - i); };
+      const hitY = sn => ym - sn / Math.sqrt(1 - sn * sn) * (fx1 - bx);          // where the ray meets the screen
+      const onScr = sn => Math.abs(sn) < 0.999 && hitY(sn) > 6 && hitY(sn) < h - 6;
+      const snOf = y => { const t = (ym - y) / (fx1 - bx); return t / Math.sqrt(1 + t * t); };
+      // the peak (or dip) of the screen curve within ±win px of y0; a maximum only counts where both slits arrive in step (I ≈ E)
+      const snap = (y0, win, isMax) => {
+        const i0 = Math.max(1, Math.ceil((y0 - win) / dyPx)), i1 = Math.min(nR - 2, Math.floor((y0 + win) / dyPx));
+        let best = -1;
+        for (let i = i0; i <= i1; i++) {
+          const v = sc.I[i];
+          const ok = isMax ? v >= sc.I[i - 1] && v >= sc.I[i + 1] && v >= 0.5 * sc.E[i] : v <= sc.I[i - 1] && v <= sc.I[i + 1];
+          if (ok && (best < 0 || (isMax ? v > sc.I[best] : v < sc.I[best]))) best = i;
+        }
+        if (best < 0) return null;
+        const a = sc.I[best - 1], b = sc.I[best], c = sc.I[best + 1], den = a - 2 * b + c;
+        return (best + (Math.abs(den) > 1e-12 ? clamp(0.5 * (a - c) / den, -0.5, 0.5) : 0)) * dyPx;
+      };
+      // the directions of maxima and minima, at most four orders on each side so that the fan stays readable.
+      // On the screen each one moves onto the peak or dip that is really there; one without a peak there is left out.
+      const dirs = [];
+      for (let n = 0; n <= 4; n++) { const v = sMax(n); if (v >= 1) break; dirs.push({ sn: v, max: true, n }); if (n) dirs.push({ sn: -v, max: true, n: -n }); }
+      for (let n = isE() ? 1 : 0; n <= (isE() ? 4 : 3); n++) { const v = sMin(n); if (v >= 1) break; dirs.push({ sn: v, max: false, n }); dirs.push({ sn: -v, max: false, n: -n }); }
+      const env = v => { const x = Math.PI * dd * v / S.lam; return x ? (Math.sin(x) / x) ** 2 : 1; };
+      for (const o of dirs) {
+        o.ok = far; o.y = null;
+        if (!far || o.sn === 0) { if (o.sn === 0) o.y = ym; continue; }
+        if (onScr(o.sn)) {
+          const yt = hitY(o.sn);
+          let win = 40;
+          for (const q of dirs) if (q.max !== o.max && Math.abs(q.sn) < 0.999) win = Math.min(win, 0.8 * Math.abs(hitY(q.sn) - yt));
+          const y = snap(yt, Math.max(win, 3), o.max);
+          if (y === null) { o.ok = false; continue; }
+          o.y = y; o.sn = snOf(y);
+        } else if (o.max && !isE() && env(o.sn) < 0.05) o.ok = false;   // a missing order of the double slit
+      }
+
+      // rays from the middle of the opening(s)
+      const rayEnd = sn => {
+        const dx = Math.sqrt(Math.max(0, 1 - sn * sn)), dy = -sn;
+        let t = (fx1 - 4 - bx) / Math.max(dx, 1e-6);
+        if (dy < -1e-6) t = Math.min(t, (4 - ym) / dy); else if (dy > 1e-6) t = Math.min(t, (h - 4 - ym) / dy);
+        return [bx + dx * t, ym + dy * t, dx, dy, t];
+      };
+      // labels of rays that leave the picture: not under the buttons on the canvas
+      const gr = gsel.getBoundingClientRect(), keep = [[gr.left - rc.left - 8, gr.top - rc.top - 8, gr.right - rc.left + 8, gr.bottom - rc.top + 8], [0, 0, 140, 64]];
+      const blocked = (x, y) => keep.some(([x0, y0, x1, y1]) => x > x0 && x < x1 && y > y0 && y < y1);
+      const ray = (sn, col, lw, dash, lab) => {
+        if (Math.abs(sn) >= 0.999) return;
+        if (onScr(sn)) lab = '';
+        const [x, y, dx, dy, t] = rayEnd(sn);
+        ctx.setLineDash(dash); ctx.lineCap = 'round';
+        ctx.strokeStyle = C.halo; ctx.lineWidth = lw + 3; ctx.beginPath(); ctx.moveTo(bx + th, ym + dy / dx * th); ctx.lineTo(x, y); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(bx + th, ym + dy / dx * th); ctx.lineTo(x, y); ctx.stroke();
+        ctx.setLineDash([]);
+        if (lab) {
+          let tl = t - 16;
+          while (tl > 30 && blocked(bx + dx * tl, ym + dy * tl)) tl -= 6;
+          text(ctx, lab, bx + dx * tl, ym + dy * tl + (Math.abs(dy) < 0.2 ? -11 : 0), col, `700 13px ${BODY}`);
+        }
+      };
+      for (const o of dirs) {
+        if (!o.ok) continue;
+        if (!o.max && S.show.min) ray(o.sn, C.ink, 1.3, [3, 5]);
+        if (o.max && S.show.max) ray(o.sn, C.front, 2, [9, 6], o.n < 0 ? '−' + -o.n : String(o.n));
+      }
+
+      // path difference for the chosen order, as on the slide
+      const sn = sMaxF(S.n);
+      if (S.show.ds && sn < 1) {
+        const th_ = Math.asin(sn), ux = Math.cos(th_), uy = Math.sin(th_), L = Lg();
+        const T = [0, L / 2], B = [0, -L / 2], ds = L * sn, F = [B[0] + ds * ux, B[1] + ds * uy];
+        const ext = Math.min(Math.max(2.4 * L, 3.5 * S.lam), 0.8 * (fx1 - bx) / s);
+        // normal to the wall and the angle
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = C.halo; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(X(T[0]), Y(T[1])); ctx.lineTo(X(T[0] + ext * 0.8), Y(T[1])); ctx.stroke();
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(X(T[0]), Y(T[1])); ctx.lineTo(X(T[0] + ext * 0.8), Y(T[1])); ctx.stroke(); ctx.setLineDash([]);
+        for (const P of [T, B]) arrow(ctx, X(P[0]), Y(P[1]), ext * ux * s, -ext * uy * s, C.kvec, 2.6);
+        const ra = clamp(0.45 * ext * s, 22, 46);
+        ctx.strokeStyle = C.halo; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(X(T[0]), Y(T[1]), ra, -th_, 0); ctx.stroke();
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(X(T[0]), Y(T[1]), ra, -th_, 0); ctx.stroke();
+        text(ctx, ang(), X(T[0]) + (ra + 11) * Math.cos(th_ / 2), Y(T[1]) - (ra + 11) * Math.sin(th_ / 2), C.ink, `italic 16px ${MATH}`);
+        // perpendicular from the upper point onto the lower ray, and Δs along the lower ray
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = C.halo; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(X(T[0]), Y(T[1])); ctx.lineTo(X(F[0]), Y(F[1])); ctx.stroke();
+        ctx.strokeStyle = C.k1; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(X(T[0]), Y(T[1])); ctx.lineTo(X(F[0]), Y(F[1])); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = C.halo; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(X(B[0]), Y(B[1])); ctx.lineTo(X(F[0]), Y(F[1])); ctx.stroke();
+        ctx.strokeStyle = C.k1; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(X(B[0]), Y(B[1])); ctx.lineTo(X(F[0]), Y(F[1])); ctx.stroke();
+        const mx = (X(B[0]) + X(F[0])) / 2 + 16 * uy, my = (Y(B[1]) + Y(F[1])) / 2 + 16 * ux;
+        text(ctx, 'Δs', mx, my, C.k1, `italic 700 16px ${MATH}`);
+      }
+
+      /* ---- right: a screen at the edge of the picture, with the intensity that arrives there ---- */
+      ctx.fillStyle = C.surface; ctx.fillRect(fx1, 0, gw, h);
+      const curve = A => { ctx.beginPath(); for (let i = 0; i < nR; i++) { const x = GX(A(i)), y = i * dyPx; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } };
+      // the peaks and dips found above, where their rays hit the screen
+      const labs = [];
+      const mark = (y, col, dash, lw, lab) => {
+        ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = lw;
+        ctx.beginPath(); ctx.moveTo(fx1, y); ctx.lineTo(w - 4, y); ctx.stroke(); ctx.setLineDash([]);
+        if (lab) labs.push([y, lab]);
+      };
+      for (const o of dirs) {
+        if (!o.ok || o.y === null) continue;
+        if (!o.max && S.show.min) mark(o.y, C.muted, [3, 4], 1);
+        if (o.max && S.show.max) mark(o.y, C.front, [6, 4], 1.4, o.n < 0 ? '−' + -o.n : String(o.n));
+      }
+      if (isE()) {
+        // the weak side maxima of the single slit, ten times enlarged
+        curve(i => 10 * sc.I[i]); ctx.lineTo(gx0, h); ctx.lineTo(gx0, 0); ctx.closePath();
+        ctx.globalAlpha = 0.12; ctx.fillStyle = C.front; ctx.fill(); ctx.globalAlpha = 1;
+        curve(i => 10 * sc.I[i]); ctx.setLineDash([2, 3]); ctx.strokeStyle = C.front; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+      } else {
+        curve(i => sc.E[i]); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.3; ctx.stroke(); ctx.setLineDash([]);
+      }
+      curve(i => sc.I[i]); ctx.lineTo(gx0, h); ctx.lineTo(gx0, 0); ctx.closePath();
+      ctx.globalAlpha = 0.3; ctx.fillStyle = C.front; ctx.fill(); ctx.globalAlpha = 1;
+      curve(i => sc.I[i]); ctx.strokeStyle = C.front; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+      // the screen itself
+      ctx.fillStyle = C.blockedge; ctx.fillRect(fx1 - 2, 0, 4, h);
+      // its title, in a band without marks
+      let ty = 66;
+      const shown = dirs.filter(o => o.ok && o.y !== null && (o.max ? S.show.max : S.show.min));
+      for (let y = 66; y < ym - 70; y += 6) if (!shown.some(o => o.y > y - 14 && o.y < y + 44)) { ty = y; break; }
+      text(ctx, 'Schirm', fx1 + 10, ty, C.ink, `700 13px ${BODY}`, 'left');
+      text(ctx, 'Intensität', fx1 + 10, ty + 17, C.muted, `12px ${BODY}`, 'left');
+      text(ctx, isE() ? '×10 gepunktet' : 'Hüllkurve gestrichelt', fx1 + 10, ty + 33, C.muted, `12px ${BODY}`, 'left');
+      // labels of the maxima on the right, not on top of each other and not under the full-screen button
+      let yl = -99;
+      labs.sort((a, b) => a[0] - b[0]).forEach(([y, lab]) => {
+        if (y - yl < 14) return;
+        yl = y;
+        text(ctx, lab, y < 66 ? w - 52 : w - 6, y - 8, C.front, `700 12px ${BODY}`, 'right');
+      });
+      if (!far) wrapText(ctx, 'Zu nah für die Formeln: Hier sieht man noch den Schatten der Öffnung. Die Strahlen gelten erst weiter weg.', fx1 + gw / 2, h - 52, gw - 20, 16, C.ink, `12px ${BODY}`);
+      // the maximum of the chosen order on the screen
+      const od = dirs.find(o => o.max && o.n === S.n);
+      if (S.show.ds && od && od.ok && od.y !== null) {
+        ctx.fillStyle = C.kvec; ctx.strokeStyle = C.halo; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(GX(Iat(od.y)), od.y, 5, 0, TAU); ctx.stroke(); ctx.fill();
+      }
+    }
+
+    /* ---------- choice of the picture, on the canvas ---------- */
+    gsel.innerHTML = [['psi', 'Momentbild', 'Momentbild: die Auslenkung jetzt'], ['int', 'Intensität', 'Intensität: zeitliches Mittel']]
+      .map(([k, lab, tt]) => `<button type="button" role="radio" class="e" data-m="${k}" aria-checked="${S.mode === k}" title="${tt}" aria-label="${tt}">${lab}</button>`).join('');
+    gsel.addEventListener('click', e => {
+      const b = e.target.closest('[data-m]'); if (!b) return;
+      S.mode = b.dataset.m;
+      gsel.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+      S.dirty = true; ui(false);
+    });
+
+    /* ---------- panel ---------- */
+    let lastKey = '';
+    function ui(force) {
+      if (force) {
+        const r = D() / S.lam;
+        $('#b-lamOut').textContent = fmt(S.lam, 2) + ' cm';
+        $('#b-dOut').textContent = `${fmt(D(), isE() ? 1 : 2)} cm = ${fmt(r, 1)} λ`;
+        $('#b-bOut').textContent = `${fmt(S.b, 1)} cm = ${fmt(S.b / S.lam, 1)} λ`;
+        $('#b-parNote').innerHTML = isE()
+          ? 'Je schmaler der Spalt im Vergleich zur Wellenlänge, desto stärker läuft die Welle in den Schatten hinter der Wand.'
+          : 'Der Abstand <span class="m">b</span> bestimmt, wie dicht die hellen Richtungen liegen. Die Breite <span class="m">d</span> jedes Spalts gibt die Hüllkurve, gestrichelt am Schirm rechts.';
+        $$('[data-bp]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bp === S.preset)));
+        writeOrd(); writeTables(); writeEq();
+      }
+      explain();
+    }
+
+    function writeOrd() {
+      const n = S.n, a = ang(), L = isE() ? 'd' : 'b', sn = sMaxF(n), sx = sMax(n);
+      const cond = isE() ? `Δs = ${L} · sin ${a} = (n + ½) λ` : `Δs = ${L} · sin ${a} = n λ`;
+      const fac = isE() ? `${fmt(n + 0.5, 1)} · ${fmt(S.lam, 2)} cm / ${fmt(Lg(), 1)} cm` : `${n} · ${fmt(S.lam, 2)} cm / ${fmt(Lg(), 1)} cm`;
+      const res = sn < 1
+        ? `${M(`sin ${a}`)} = ${fac} = ${fmt(sn, 3)}, also ${M(a)} = ${fmt(deg(sn), 1)}°. Im Bild: die zwei roten Strahlen, ${M('Δs')} grün.` +
+          (isE() && n > 0 && sx < 1 ? ` Genau gerechnet liegt dieses Nebenmaximum etwas weiter innen, bei ${fmt(deg(sx), 1)}°. Dorthin zeigt der goldene Strahl.` : '')
+        : `${M(`sin ${a}`)} = ${fac} = ${fmt(sn, 2)}. Das ist grösser als 1: Dieses Maximum gibt es nicht. Mit ${isE() ? 'breiterem Spalt' : 'grösserem Abstand'} oder kleinerer Wellenlänge kommt es dazu.`;
+      setHTML($('#b-ordNote'), `${M(cond)} für ${M('n')} = ${n}: ${res}`);
+    }
+
+    function writeTables() {
+      const rows = [
+        ['Wellenlänge <span class="m">λ</span>', 'cm', fmt(S.lam, 2)],
+        ['Spaltbreite <span class="m">d</span>', 'cm', fmt(D(), 1)],
+      ];
+      if (!isE()) rows.push(['Spaltabstand <span class="m">b</span>', 'cm', fmt(S.b, 1)]);
+      rows.push(isE() ? ['Verhältnis <span class="m">d/λ</span>', '', fmt(S.d1 / S.lam, 2)] : ['Verhältnis <span class="m">b/λ</span>', '', fmt(S.b / S.lam, 2)]);
+      rows.push(['Anzahl Maxima bis 90°', '', String(1 + 2 * nMax())]);
+      if (isE()) rows.push(['Breite des Hauptmaximums bis zum 1. Minimum', '°', S.lam / S.d1 < 1 ? fmt(deg(S.lam / S.d1), 1) : '90']);
+      setHTML($('#b-num'), tableRows(rows));
+      const a = ang(), cell = v => v < 1 ? `${fmt(deg(v), 1)}°` : '—';
+      let h = '';
+      for (let n = 0; n <= 4; n++) {
+        const mx = n === 0 ? '0° (Mitte)' : isE() && sMax(n) < 1 ? `${cell(sMaxF(n))} (${cell(sMax(n))})` : cell(sMaxF(n));
+        const mn = isE() ? (n === 0 ? '—' : cell(sMin(n))) : cell(sMin(n));
+        h += `<tr${n === S.n ? ' class="on"' : ''}><th scope="row"><span class="m">n</span> = ${n}</th><td>${mx}</td><td>${mn}</td></tr>`;
+      }
+      setHTML($('#b-tab'), h);
+      setHTML($('#b-tabNote'), isE() ? 'Maximum nach der Formel der Folie, <span class="m">(n + ½) λ/d</span>. In Klammern die genaue Lage, dorthin zeigen die goldenen Strahlen.' : '');
+      $('.ordtab thead').innerHTML = `<tr><th scope="col">Ordnung</th><th scope="col">Maximum <span class="m">${a}</span></th><th scope="col">Minimum <span class="m">${a}</span></th></tr>`;
+    }
+
+    function writeEq() {
+      const cE = `<div class="case${isE() ? ' on' : ''}"><h4>Einzelspalt <span class="tag">Spaltbreite d</span></h4>` +
+        '<p>Idee: Strahlen mit Gangunterschied <span class="m">λ/2</span> löschen sich paarweise aus.</p>' +
+        eqs(['Δs = d · sin α', 'Gangunterschied der Randstrahlen']) +
+        eqs(['Δs = (n + ½) λ', 'Maximum (und bei Δs = 0)'], ['sin α = (n + ½) λ / d']) +
+        eqs(['sin α = n λ / d', 'Minimum, n = 1, 2, …']) + '</div>';
+      const cD = `<div class="case${isE() ? '' : ' on'}"><h4>Doppelspalt <span class="tag">Spaltabstand b</span></h4>` +
+        '<p>Idee: Strahlen aus beiden Spalten überlagern sich.</p>' +
+        eqs(['Δs = b · sin β', 'Gangunterschied']) +
+        eqs(['Δs = n λ', 'Maximum'], ['sin β = n λ / b']) +
+        eqs(['sin β = (n + ½) λ / b', 'Minimum']) + '</div>';
+      setHTML($('#b-eq'), `<div class="cases">${cE}${cD}</div><p class="note">Annahme auf der Folie: Weit weg kommen die Strahlen parallel an. Rechts steht ein Schirm am Bildrand. Die goldenen Linien zeigen, wo die Strahlen der Maxima ihn treffen. Die Kurve ist die Intensität, die dort wirklich ankommt, aus denselben Elementarwellen wie das Bild.</p>`);
+    }
+
+    function explain() {
+      const pill = S.run && S.mode === 'psi' ? 'Läuft' : S.mode === 'psi' ? 'Pause' : 'Mittel', ps = S.run && S.mode === 'psi' ? 'on' : 'end';
+      let title, txt;
+      if (isE()) {
+        const r = S.d1 / S.lam;
+        if (r <= 1) {
+          title = 'Enger Spalt: fast eine Kreiswelle';
+          txt = `Der Spalt ist schmaler als die Wellenlänge (<span class="m">d</span> = ${fmt(S.d1, 1)} cm, <span class="m">λ</span> = ${fmt(S.lam, 2)} cm). Hinter ihm läuft eine Kreiswelle in alle Richtungen, fast wie von einer einzigen Quelle. Es gibt kein Minimum, denn <span class="m">sin α = λ/d</span> wäre grösser als 1.`;
+        } else if (r < 5) {
+          title = 'Beugung am Einzelspalt';
+          txt = `Die Welle läuft auch schräg hinter die Wand, in den „Schatten“. In der Mitte liegt das helle Hauptmaximum. Daneben gibt es dunkle Richtungen, die Minima bei <span class="m">sin α = nλ/d</span>, das erste bei <span class="m">α</span> = ${fmt(deg(S.lam / S.d1), 1)}°. Dazwischen liegen schwache Nebenmaxima, ungefähr bei <span class="m">sin α = (n + ½)λ/d</span>.`;
+        } else {
+          title = 'Breiter Spalt: kaum Beugung';
+          txt = `Der Spalt ist ${fmt(r, 1)}-mal so breit wie die Wellenlänge. Die Welle läuft fast geradeaus weiter, wie ein Strahl. Das Hauptmaximum ist schmal, das erste Minimum liegt schon bei <span class="m">α</span> = ${fmt(deg(S.lam / S.d1), 1)}°. Je breiter der Spalt im Vergleich zu <span class="m">λ</span>, desto schwächer die Beugung.`;
+        }
+      } else {
+        title = 'Doppelspalt: zwei Wellen interferieren';
+        txt = `Hinter jedem Spalt entsteht eine Kreiswelle. Wo der Gangunterschied <span class="m">Δs = b sin β</span> ein Vielfaches von <span class="m">λ</span> ist, treffen Berg und Berg zusammen: helle Richtungen. Bei <span class="m">Δs = (n + ½)λ</span> trifft Berg auf Tal: dunkel.` +
+          (nMax() ? ` Das erste Maximum liegt bei <span class="m">β</span> = ${fmt(deg(S.lam / S.b), 1)}°, insgesamt gibt es ${1 + 2 * nMax()} Maxima.` : ` Bei <span class="m">b ≤ λ</span> gibt es nur das Maximum in der Mitte.`) +
+          (S.d2 / S.b > 0.25 ? ' Die Spalte sind nicht sehr schmal: Die Beugung an jedem einzelnen Spalt gibt eine Hüllkurve, gestrichelt am Schirm.' : '');
+      }
+      if (S.far === false) txt += ' Der Schirm steht für diesen breiten Spalt zu nah: Dort sieht man noch fast den Schatten der Öffnung. Die Richtungen der Formeln gelten erst weiter weg, darum fehlen die Strahlen.';
+      if (S.mode === 'int') txt += ' Das Bild zeigt jetzt die Intensität, das zeitliche Mittel: hell, wo die Welle stark schwingt. Schwache Stellen sind aufgehellt, damit man auch die Nebenmaxima sieht.';
+      const key = pill + title + txt;
+      if (key === lastKey) return;
+      lastKey = key;
+      const pe = $('#b-pill'); pe.textContent = pill; pe.dataset.state = ps;
+      $('#b-eTitle').textContent = title; $('#b-eText').innerHTML = txt;
+    }
+
+    function writeTheory() {
+      const h = `<section class="group" style="border-top:0;padding-top:0" aria-labelledby="b-h-d1"><h3 id="b-h-d1">Warum die Welle um die Ecke läuft</h3>` +
+        stepBox(1, `<p><b>Huygens-Prinzip.</b> Jeder Punkt einer Wellenfront ist Ausgangspunkt einer neuen Kreiswelle, einer Elementarwelle. Die neue Wellenfront ist die Überlagerung aller Elementarwellen. Vor der Wand ergibt das wieder eine ebene Welle. Hinter der Wand bleiben nur die Elementarwellen aus der Öffnung übrig, und die laufen auch schräg in den Schatten. Das ist Beugung.</p><p>Schalte „Huygens-Quellen“ ein: Genau diese Punkte rechnet das Bild. Ihre Kreiswellen werden für jedes Pixel addiert.</p>`) +
+        stepBox(2, `<p><b>Weit weg: parallele Strahlen.</b> Weit hinter dem Spalt kommen die Strahlen aus verschiedenen Punkten der Öffnung fast parallel an. Zwei Strahlen im Abstand <span class="m">b</span> unter dem Winkel <span class="m">β</span> haben den Gangunterschied</p>${eqn('Δs = b · sin β')}<p>Das zeigt die grüne Strecke im Bild: Vom oberen Punkt fällt man das Lot auf den unteren Strahl.</p>`) +
+        stepBox(3, `<p><b>Doppelspalt.</b> Zwei Quellen schwingen im Gleichtakt. Hell ist es, wo Berg auf Berg trifft, also wo der Gangunterschied ein Vielfaches der Wellenlänge ist:</p>${eqn('b · sin β = n λ', 'Maximum, n = 0, 1, 2, …')}<p>Dunkel ist es bei <span class="m">b · sin β = (n + ½) λ</span>. Das ist dieselbe Bedingung wie bei der Interferenz zweier Lautsprecher.</p>`) +
+        stepBox(4, `<p><b>Einzelspalt.</b> Teile den Spalt in eine obere und eine untere Hälfte. Ist der Gangunterschied der Randstrahlen <span class="m">d · sin α = λ</span>, dann hat jeder Strahl der oberen Hälfte einen Partner in der unteren Hälfte mit genau <span class="m">λ/2</span> Gangunterschied. Sie löschen sich paarweise aus: Minimum. Allgemein:</p>${eqn('d · sin α = n λ', 'Minimum, n = 1, 2, …')}<p>Bei <span class="m">d · sin α = 3λ/2</span> teilt man in drei Drittel: Zwei löschen sich aus, eines bleibt übrig. Darum liegen dort, ungefähr bei <span class="m">(n + ½) λ</span>, die schwachen Nebenmaxima. Das erste hat nur etwa 5 % der Intensität der Mitte.</p>`) +
+        stepBox(5, `<p><b>Wann ist Beugung stark?</b> Das erste Minimum liegt bei <span class="m">sin α = λ/d</span>. Ist der Spalt so schmal wie die Wellenlänge, läuft die Welle in alle Richtungen. Ist er viel breiter, geht sie fast geradeaus. Schall hat Wellenlängen um 1 m, so gross wie eine Tür: Man hört um die Ecke. Licht hat etwa 0.5 µm: Hinter einer Tür ist ein scharfer Schatten.</p>`) +
+        stepBox(6, `<p><b>Die ganze Kurve.</b> Addiert man alle Strahlen des Spalts, ergibt sich die Intensität weit weg</p>${eqn('I(α) = I<sub>0</sub> · (sin x / x)²', 'x = π d sin α / λ')}<p>Beim Doppelspalt wird sie mit <span class="m">cos²(π b sin β / λ)</span> multipliziert. Steht der Schirm weit genug weg, hat die Kurve am Schirm genau diese Form.</p>`) +
+        '</section>';
+      $('#b-dglBox').innerHTML = h;
+    }
+
+    function writeTry() {
+      const T = [
+        ['Folie, Einzelspalt mit <span class="m">d = 3λ</span>: Unter welchem Winkel liegt das erste Nebenmaximum?', '<span class="m">sin α = (1 + ½) λ/d</span> = 1.5/3 = 0.5, also <span class="m">α</span> = 30°. Wähle „Folie: Einzelspalt“ und schau auf die roten Strahlen bei <span class="m">n</span> = 1. Genau gerechnet liegt das Nebenmaximum etwas weiter innen, bei 28.5°: Dorthin zeigt der goldene Strahl 1. Die Formel ist also eine gute Näherung. Am Schirm rechts ist die Kurve gepunktet 10-fach vergrössert, der kleine Buckel liegt auf der goldenen Linie.'],
+        ['Folie, Doppelspalt mit <span class="m">b = 3λ</span>: Unter welchem Winkel liegt das erste Maximum? Wie viele Maxima gibt es?', '<span class="m">sin β = λ/b</span> = 1/3, also <span class="m">β</span> = 19.5°. Das zweite liegt bei <span class="m">sin β</span> = 2/3, also 41.8°. Für <span class="m">n</span> = 3 wäre <span class="m">sin β</span> = 1, die Richtung genau entlang der Wand. Sichtbar sind also 5 Maxima: 0, ±1, ±2.'],
+        ['Mache den Einzelspalt schmaler als die Wellenlänge. Was passiert?', 'Hinter dem Spalt entsteht fast eine Kreiswelle. Es gibt kein Minimum mehr, denn <span class="m">sin α = λ/d</span> wäre grösser als 1. Der Spalt wirkt wie eine einzelne Punktquelle.'],
+        ['Vergrössere beim Doppelspalt die Wellenlänge. Rücken die hellen Streifen zusammen oder auseinander?', 'Auseinander: <span class="m">sin β = nλ/b</span> wächst mit <span class="m">λ</span>. Rotes Licht wird darum stärker gebeugt als blaues.'],
+        ['Warum hört man jemanden hinter einer offenen Tür, sieht ihn aber nicht?', 'Schall hat Wellenlängen von etwa 0.3 m bis 3 m, so gross wie die Tür. Er wird stark gebeugt und läuft um die Ecke. Licht hat etwa 0.5 µm, viel kleiner als die Tür: Es läuft geradeaus, mit scharfem Schatten.'],
+        ['Doppelspalt mit <span class="m">λ</span> = 0.5 cm, <span class="m">b</span> = 2 cm, <span class="m">d</span> = 1 cm: Wo ist das Maximum der Ordnung 2?', 'Es fehlt. Nach <span class="m">sin β = 2λ/b</span> = 0.5 läge es bei 30°. Genau dort hat aber jeder einzelne Spalt sein erstes Minimum, <span class="m">sin α = λ/d</span> = 0.5. Wo kein Spalt etwas hinschickt, kann auch nichts interferieren. Schalte „Richtungen der Minima“ ein.'],
+        ['Wo ist bei „Momentbild“ zu sehen, dass die Welle in den dunklen Richtungen fehlt?', 'In den Minima-Richtungen trifft Berg auf Tal. Dort bleibt das Wasser fast ruhig, die Wellenberge sind dort unterbrochen. Im Bild „Intensität“ sind diese Richtungen dunkle Streifen.'],
+      ];
+      $('#b-try').innerHTML = detailsList(T);
+      $('#b-foot').innerHTML = 'Gerechnet mit dem Huygens-Prinzip: In jeder Öffnung sitzen bis zu 64 Punktquellen, deren Kreiswellen addiert werden. Reflexionen an der Wand sind weggelassen. Der Schirm steht am rechten Bildrand, seine Kurve ist dieselbe Summe, über die Zeit gemittelt. Die Formeln der Folie gelten weit weg, mit parallelen Strahlen. Ist der Spalt sehr breit, steht der Schirm dafür zu nah: Man sieht dort noch fast den Schatten der Öffnung, und die Strahlen fehlen. Die goldenen Strahlen zeigen auf die Maxima, die am Schirm wirklich ankommen. Beim Einzelspalt liegen sie etwas innerhalb von <span class="m">(n + ½)λ/d</span>, das erste bei <span class="m">1.43 λ/d</span>. Im Bild „Intensität“ ist die Helligkeit gestaucht, damit auch die schwachen Nebenmaxima sichtbar sind.';
+    }
+
+    /* ---------- inputs ---------- */
+    function syncCtrls() {
+      const dEl = $('#b-d');
+      if (isE()) { dEl.min = 0.2; dEl.max = 10; dEl.step = 0.1; } else { dEl.min = 0.1; dEl.max = 3; dEl.step = 0.05; }
+      dEl.value = D(); $('#b-lam').value = S.lam; $('#b-b').value = S.b;
+      $('#b-bRow').hidden = isE();
+      $$('[data-bs]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.bs === S.sc)));
+      $$('input[name="b-n"]').forEach(r => { r.checked = +r.value === S.n; });
+    }
+    const fitD = () => { if (S.d2 > 0.8 * S.b) S.d2 = Math.round(8 * S.b) / 10; };
+    function changed() { S.preset = null; S.dirty = true; ui(true); }
+    $$('[data-bs]').forEach(b => b.addEventListener('click', () => { S.sc = b.dataset.bs; fitD(); syncCtrls(); changed(); }));
+    $$('[data-bp]').forEach(b => b.addEventListener('click', () => {
+      Object.assign(S, PRE[b.dataset.bp]); fitD(); syncCtrls();
+      S.preset = b.dataset.bp; S.run = !REDUCED; syncPlay('b'); S.dirty = true; ui(true);
+    }));
+    $('#b-lam').addEventListener('input', e => { S.lam = +e.target.value; changed(); });
+    $('#b-d').addEventListener('input', e => {
+      if (isE()) S.d1 = +e.target.value;
+      else { S.d2 = +e.target.value; if (S.d2 > 0.8 * S.b) { S.b = Math.min(12, Math.ceil(S.d2 / 0.8 * 10) / 10); $('#b-b').value = S.b; } }
+      changed();
+    });
+    $('#b-b').addEventListener('input', e => { S.b = +e.target.value; if (S.d2 > 0.8 * S.b) { fitD(); $('#b-d').value = S.d2; } changed(); });
+    $$('input[name="b-n"]').forEach(r => r.addEventListener('change', () => { S.n = +r.value; S.dirty = true; ui(true); }));
+    $$('input[name="b-tempo"]').forEach(r => r.addEventListener('change', () => { S.tempo = +r.value; }));
+    [['b-max', 'max'], ['b-min', 'min'], ['b-ds', 'ds'], ['b-src', 'src'], ['b-comp', 'comp']].forEach(([id, k]) => $('#' + id).addEventListener('change', e => { S.show[k] = e.target.checked; S.dirty = true; }));
+
+    writeTry(); writeTheory(); syncCtrls();
+    return { S, draw, step, ui, reset, init: () => ui(true) };
+  })();
+
+  /* =====================================================================
+     Seite 3: Dopplereffekt. Von oben gesehen: Jeder Wellenberg ist ein Kreis, der mit c um den Ort wächst,
+     an dem die Quelle beim Aussenden war. Längen in Einheiten von λ0, Zeiten in Perioden der Quelle (c = 1).
+     ===================================================================== */
+  PG.d = (() => {
+    const cv = $('#d-cv');
+    const CS = 343, T0 = 0.8;   // speed of sound in m/s; one period of the source lasts 0.8 s in the picture
+    const SC = {
+      quelle: { v: 30, nu: 700, ex: false },
+      radler: { v: 8, nu: 440, ex: true, dir: 'hin' },
+      echo: { v: 5, nu: 79.64, ex: true },
+    };
+    const RANGE = {
+      quelle: { v: [0, 520, 1], nu: [100, 2000, 10], unit: 'Hz', vLab: 'Geschwindigkeit des Krankenwagens', nuLab: 'Frequenz der Sirene' },
+      radler: { v: [0, 300, 0.5], nu: [100, 2000, 10], unit: 'Hz', vLab: 'Geschwindigkeit des Radlers', nuLab: 'Frequenz des Lautsprechers' },
+      echo: { v: [0, 40, 0.5], nu: [20, 120, 0.01], unit: 'kHz', vLab: 'Geschwindigkeit des Falters', nuLab: 'Ruffrequenz der Fledermaus' },
+    };
+    const PRE = {
+      quelle: [['Krankenwagen', 30], ['Rennwagen', 90], ['Flugzeug', 250], ['Schallmauer', 343], ['Überschall', 450]],
+      radler: [['Velo', 8], ['Zug', 50], ['Halbe Schallgeschwindigkeit', 171.5]],
+      echo: [['Aufgabe: Falter', 5], ['Schneller Falter', 15]],
+    };
+    const S = { sc: 'quelle', tau: 0, ts: 0, run: true, tempo: 1, dirty: true, show: { lam: true, strip: true }, HW: 5.5 };
+    const P = () => SC[S.sc];
+    const beta = () => P().v / CS;
+    // speed in the picture: slow motion is made faster so that one can see it, up to 0.3 c (at most 10-fold)
+    function bvis() {
+      const p = P(), b0 = p.v / CS;
+      let b = p.ex ? Math.max(b0, Math.min(10 * b0, 0.3)) : b0;
+      if (S.sc !== 'quelle') b = Math.min(b, 0.95);
+      return b;
+    }
+    const sgn = () => P().dir === 'weg' ? -1 : 1;   // the cyclist: +1 towards the source
+    // received over sent frequency for each receiver, with v/c = b
+    function ratios(b) {
+      if (S.sc === 'quelle') return { vorne: b < 1 ? 1 / (1 - b) : NaN, hinten: 1 / (1 + b) };
+      if (S.sc === 'radler') { const r = 1 + sgn() * b; return { radler: r > 0 ? r : NaN }; }
+      return { falter: 1 + b, echo: (1 + b) / (1 - b) };
+    }
+    // fixed places (world units)
+    const xQ = () => -0.88 * S.HW, xB = () => -0.84 * S.HW, xL = () => 0.9 * S.HW;
+    // the run of the moving object: from a to e
+    function runAE() {
+      const b = bvis(), HW = S.HW;
+      if (S.sc === 'quelle') { const L = Math.min(1.44 * HW, b * 36); return [-L / 2, L / 2]; }
+      if (S.sc === 'radler') { const L = Math.min(1.1 * HW, b * 36), m = 0.3 * HW; return sgn() > 0 ? [m + L / 2, m - L / 2] : [m - L / 2, m + L / 2]; }
+      const x0 = 0.86 * HW, L = Math.min(x0 - xB() - 2.2, b * 40);
+      return [x0, x0 - L];
+    }
+    const passT = () => { const [a, e] = runAE(), b = bvis(); return b > 1e-6 ? Math.abs(e - a) / b : Infinity; };
+    // where the moving object is at time tt; before the run it came in from further out at the same speed
+    const xMov = tt => { const [a, e] = runAE(); return a + Math.sign(e - a) * bvis() * (tt - S.ts); };
+    // keep the progress of the run when speed or direction change
+    function keepRun(fn) {
+      const T1 = passT(), f = isFinite(T1) ? clamp((S.tau - S.ts) / T1, 0, 1) : 0;
+      fn();
+      const T2 = passT(); S.ts = isFinite(T2) ? S.tau - f * T2 : S.tau;
+    }
+
+    function reset() { S.tau = 0; S.ts = 0; S.dirty = true; ui(true); }
+    function step(dt) {
+      S.tau += dt / T0;
+      if (S.tau - S.ts > passT()) S.ts = S.tau;
+      S.dirty = true;
+    }
+
+    /* ---------- little pictures ---------- */
+    function car(ctx, x, y, k, blink, alpha) {
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.lineJoin = 'round';
+      ctx.fillStyle = C.surface; ctx.strokeStyle = C.mark; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-k, 0.32 * k); ctx.lineTo(-k, -0.55 * k); ctx.lineTo(0.35 * k, -0.55 * k); ctx.lineTo(0.62 * k, -0.12 * k);
+      ctx.lineTo(k, -0.04 * k); ctx.lineTo(k, 0.32 * k); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = C.sea2; ctx.beginPath(); ctx.moveTo(0.4 * k, -0.45 * k); ctx.lineTo(0.57 * k, -0.15 * k); ctx.lineTo(0.4 * k, -0.15 * k); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = C.ffield; ctx.fillRect(-0.5 * k, -0.3 * k, 0.4 * k, 0.13 * k); ctx.fillRect(-0.365 * k, -0.435 * k, 0.13 * k, 0.4 * k);
+      ctx.fillStyle = C.mark; for (const wx of [-0.58 * k, 0.6 * k]) { ctx.beginPath(); ctx.arc(wx, 0.36 * k, 0.21 * k, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = blink ? C.drv : C.grid2; ctx.fillRect(-0.6 * k, -0.74 * k, 0.24 * k, 0.19 * k);
+      ctx.restore();
+    }
+    function person(ctx, x, y, k, col) {
+      ctx.save(); ctx.fillStyle = col; ctx.strokeStyle = C.halo; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(x, y - 0.5 * k, 0.27 * k, 0, TAU); ctx.stroke(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x - 0.45 * k, y + 0.5 * k); ctx.quadraticCurveTo(x - 0.4 * k, y - 0.18 * k, x, y - 0.18 * k);
+      ctx.quadraticCurveTo(x + 0.4 * k, y - 0.18 * k, x + 0.45 * k, y + 0.5 * k); ctx.closePath(); ctx.stroke(); ctx.fill();
+      ctx.restore();
+    }
+    function speaker(ctx, x, y, k) {
+      ctx.save(); ctx.fillStyle = C.mark; ctx.strokeStyle = C.halo; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.rect(x - 0.55 * k, y - 0.25 * k, 0.32 * k, 0.5 * k); ctx.moveTo(x - 0.23 * k, y - 0.25 * k); ctx.lineTo(x + 0.2 * k, y - 0.6 * k);
+      ctx.lineTo(x + 0.2 * k, y + 0.6 * k); ctx.lineTo(x - 0.23 * k, y + 0.25 * k); ctx.closePath(); ctx.stroke(); ctx.fill();
+      ctx.restore();
+    }
+    function cyclist(ctx, x, y, k, dir, alpha) {
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.scale(dir, 1); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const pth = () => {
+        ctx.beginPath();
+        for (const wx of [-0.55 * k, 0.55 * k]) { ctx.moveTo(wx + 0.33 * k, 0.32 * k); ctx.arc(wx, 0.32 * k, 0.33 * k, 0, TAU); }
+        ctx.moveTo(-0.55 * k, 0.32 * k); ctx.lineTo(-0.1 * k, 0.32 * k); ctx.lineTo(0.3 * k, -0.15 * k); ctx.lineTo(-0.25 * k, -0.15 * k); ctx.lineTo(-0.1 * k, 0.32 * k);
+        ctx.moveTo(0.55 * k, 0.32 * k); ctx.lineTo(0.38 * k, -0.3 * k);
+        ctx.moveTo(-0.25 * k, -0.15 * k); ctx.lineTo(-0.05 * k, -0.75 * k); ctx.lineTo(0.35 * k, -0.38 * k);
+      };
+      ctx.strokeStyle = C.halo; ctx.lineWidth = 5; pth(); ctx.stroke();
+      ctx.strokeStyle = C.mark; ctx.lineWidth = 2.2; pth(); ctx.stroke();
+      ctx.fillStyle = C.mark; ctx.beginPath(); ctx.arc(0.02 * k, -0.98 * k, 0.17 * k, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    function bat(ctx, x, y, k) {
+      ctx.save(); ctx.translate(x, y); ctx.fillStyle = C.mark; ctx.strokeStyle = C.halo; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, -0.3 * k); ctx.lineTo(0.16 * k, -0.45 * k); ctx.lineTo(0.2 * k, -0.2 * k);
+      ctx.quadraticCurveTo(0.6 * k, -0.45 * k, 1.05 * k, -0.25 * k); ctx.lineTo(0.85 * k, 0.05 * k); ctx.lineTo(0.62 * k, -0.02 * k); ctx.lineTo(0.42 * k, 0.15 * k); ctx.lineTo(0.2 * k, 0.12 * k);
+      ctx.lineTo(0, 0.35 * k);
+      ctx.lineTo(-0.2 * k, 0.12 * k); ctx.lineTo(-0.42 * k, 0.15 * k); ctx.lineTo(-0.62 * k, -0.02 * k); ctx.lineTo(-0.85 * k, 0.05 * k); ctx.lineTo(-1.05 * k, -0.25 * k);
+      ctx.quadraticCurveTo(-0.6 * k, -0.45 * k, -0.2 * k, -0.2 * k); ctx.lineTo(-0.16 * k, -0.45 * k); ctx.closePath();
+      ctx.stroke(); ctx.fill(); ctx.restore();
+    }
+    function moth(ctx, x, y, k, flap, alpha) {
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.fillStyle = C.muted; ctx.strokeStyle = C.halo; ctx.lineWidth = 2.5;
+      const sy = 0.45 + 0.55 * Math.abs(Math.sin(flap));
+      for (const s of [-1, 1]) {
+        ctx.beginPath(); ctx.ellipse(0.05 * k, s * 0.32 * k * sy, 0.38 * k, 0.3 * k * sy, s * 0.5, 0, TAU); ctx.stroke(); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(0.32 * k, s * 0.2 * k * sy, 0.25 * k, 0.2 * k * sy, s * -0.4, 0, TAU); ctx.stroke(); ctx.fill();
+      }
+      ctx.fillStyle = C.mark; ctx.beginPath(); ctx.ellipse(0.1 * k, 0, 0.36 * k, 0.08 * k, 0, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+
+    /* ---------- drawing ---------- */
+    function draw() {
+      const { ctx, w, h } = fit(cv);
+      ctx.clearRect(0, 0, w, h);
+      const top0 = 56, rr = ratios(beta()), p = P();
+      const rows = S.sc === 'quelle'
+        ? [['Quelle sendet', `ν₀ = ${fmt(p.nu, 0)} Hz`, 1, C.ink], ['Beobachter vorne hört', `ν′ = ${isFinite(rr.vorne) ? fmt(p.nu * rr.vorne, 0) + ' Hz' : '—'}`, rr.vorne, C.w2], ['Beobachter hinten hört', `ν′ = ${fmt(p.nu * rr.hinten, 0)} Hz`, rr.hinten, C.drv]]
+        : S.sc === 'radler'
+          ? [['Lautsprecher sendet', `ν₀ = ${fmt(p.nu, 0)} Hz`, 1, C.ink], ['Radler hört', `ν′ = ${isFinite(rr.radler) ? fmt(p.nu * rr.radler, 0) + ' Hz' : '—'}`, rr.radler, C.cF]]
+          : [['Fledermaus ruft', `ν₀ = ${fmt(p.nu, 2)} kHz`, 1, C.w1], ['Falter empfängt', `ν′ = ${fmt(p.nu * rr.falter, 2)} kHz`, rr.falter, C.mark], ['Echo bei der Fledermaus', `ν″ = ${fmt(p.nu * rr.echo, 2)} kHz`, rr.echo, C.k2]];
+      const stripH = S.show.strip ? Math.min(Math.round(h * 0.3), 44 * rows.length + 14) : 0;
+      const sy0 = top0, sy1 = h - (stripH ? stripH + 8 : 4);
+      const u = Math.min((w - 24) / 11, (sy1 - sy0) / 5.2);
+      S.HW = (w - 24) / 2 / u;
+      const cx0 = w / 2, cy0 = (sy0 + sy1) / 2 + 8;
+      const X = x => cx0 + x * u, Y = y => cy0 - y * u;
+      const b = bvis(), tau = S.tau, tp = tau - S.ts, Tp = passT();
+      const fade = isFinite(Tp) && S.run ? clamp(Math.min(tp, Tp - tp) / 0.6, 0, 1) : 1;
+      const Rcap = Math.hypot(S.HW, (sy1 - 0) / u / 2) + 1.5;
+      const k = clamp(u * 0.42, 13, 30);
+
+      // the top line: speed
+      const vtxt = `v = ${fmt(p.v, p.v % 1 ? 1 : 0)} m/s = ${fmt(beta(), 3)} c`;
+      text(ctx, vtxt, freeRight(cv, w) - 4, 28, C.ink, `italic 15px ${MATH}`, 'right');
+      const fx = beta() > 0 ? b / beta() : 1;
+      if (fx > 1.05) text(ctx, `Bild: v ${fmt(fx, fx < 3 ? 1 : 0)}-fach übertrieben`, freeRight(cv, w) - 4, 47, C.ffield, `700 12px ${BODY}`, 'right');
+
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, sy1); ctx.clip();
+      // road or path
+      if (S.sc !== 'echo') {
+        ctx.fillStyle = C.grid; ctx.globalAlpha = 0.6; ctx.fillRect(0, Y(0) - 0.32 * u, w, 0.64 * u); ctx.globalAlpha = 1;
+      }
+      const ring = (x, y, r, col, a, lw) => { if (r <= 0.5) return; ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; };
+      const crestA = r => 0.9 - 0.65 * Math.min(1, r / (2 * S.HW));
+      const arcS = (x, y, r, a0, a1, col, al, lw) => { if (r <= 0.5) return; ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(x, y, r, a0, a1); ctx.stroke(); ctx.globalAlpha = 1; };
+      const gapU = k / u + 0.3;   // free space around an icon, in λ0
+      const hits = {};   // how close a crest is to each receiver (in λ0)
+      const hit = (key, d) => { hits[key] = Math.min(hits[key] ?? 9, Math.abs(d)); };
+      const flash = (key, x, y, col) => {
+        const d = hits[key]; if (d === undefined || d > 0.12) return;
+        const f = 1 - d / 0.12;
+        ctx.globalAlpha = 0.85 * f; ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, k * (0.9 + 0.35 * (1 - f)), 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
+      };
+
+      if (S.sc === 'quelle') {
+        const xs = xMov(tau), xVo = xL(), xHi = -xL();
+        for (let n = Math.floor(tau); n > tau - 80; n--) {
+          const r = tau - n; if (r < 0.015) continue;
+          const c = xMov(n), dist = Math.abs(c);
+          if (Math.abs(r - dist) > Rcap) break;
+          ring(X(c), Y(0), r * u, C.w1, crestA(r) * fade, 2.2);
+          hit('v', Math.abs(xVo - c) - r); hit('h', Math.abs(xHi - c) - r);
+        }
+        // Mach cone
+        if (b > 1.001) {
+          const th = Math.asin(1 / b), L = 3 * S.HW;
+          ctx.globalAlpha = fade; ctx.strokeStyle = C.ffield; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(X(xs - L * Math.cos(th)), Y(L * Math.sin(th))); ctx.lineTo(X(xs), Y(0)); ctx.lineTo(X(xs - L * Math.cos(th)), Y(-L * Math.sin(th))); ctx.stroke();
+          ctx.globalAlpha = 1;
+          text(ctx, 'Machkegel', X(xs - 1.6 * Math.cos(th)) - 8, Y(1.6 * Math.sin(th)) - 12, C.ffield, `700 13px ${BODY}`, 'right');
+        }
+        // the two listeners on the line of travel
+        for (const [x, key, lab, col] of [[xVo, 'v', 'vorne', C.w2], [xHi, 'h', 'hinten', C.drv]]) {
+          flash(key, X(x), Y(0), col);
+          person(ctx, X(x), Y(0), k, col);
+          text(ctx, lab, X(x), Y(0) + k * 0.85 + 10, col, `700 12px ${BODY}`);
+        }
+        // wavelength ahead and behind
+        // on the line of travel the crests cross at right angles: there the arrows touch two neighbouring crests
+        if (S.show.lam && fade > 0.5) {
+          const fr = n => xMov(n) + (tau - n), bk = n => xMov(n) - (tau - n), still = b < 0.02;
+          const pick = f => { let n = Math.floor(tau); while (n > tau - 60 && f(n) < gapU) n--; return n; };
+          const dim = (x0, x1, col, word) => {
+            dimLine(ctx, X(x0), Y(0), X(x1), Y(0), still ? C.ink : col, still ? 'λ₀' : 'λ′', 1);
+            if (!still) text(ctx, word, X((x0 + x1) / 2), Y(0) - 36, col, `700 12px ${BODY}`);
+          };
+          if (b < 0.98) { const n = pick(m => fr(m) - xs); if (fr(n - 1) < xVo - 0.8 * k / u) dim(fr(n), fr(n - 1), C.w2, 'gestaucht'); }
+          const n = pick(m => xs - bk(m));
+          if (bk(n - 1) > xHi + 0.8 * k / u) dim(bk(n - 1), bk(n), C.drv, 'gezogen');
+        }
+        car(ctx, X(xs), Y(0), k, Math.floor(tau * 3) % 2 === 0, fade);
+        if (b > 0.004) {
+          ctx.globalAlpha = fade;
+          arrow(ctx, X(xs) - 0.5 * k, Y(0) + 1.05 * k, Math.max(16, Math.min(b, 1.5) * u * 1.4), 0, C.cF, 3);   // below the car, off the line of travel
+          ctx.globalAlpha = 1;
+        }
+      } else if (S.sc === 'radler') {
+        const xq = xQ(), xo = xMov(tau);
+        for (let n = Math.floor(tau); n > tau - 80; n--) {
+          const r = tau - n; if (r < 0.015) continue;
+          if (r - Math.abs(xq) > Rcap) break;
+          ring(X(xq), Y(0), r * u, C.w1, crestA(r), 2.2);
+          hit('r', (xo - xq) - r);
+        }
+        speaker(ctx, X(xq), Y(0), k * 1.1);
+        text(ctx, 'Quelle', X(xq), Y(0) + k * 0.9 + 10, C.ink, `700 12px ${BODY}`);
+        if (S.show.lam) {
+          // two crests about halfway between the source and the cyclist; the mark moves with them
+          const m = Math.abs(xo - xq) / 2, n1 = Math.floor(tau - m), x1 = xq + (tau - n1), x0 = x1 - 1;
+          if (x0 > xq + gapU - 0.1 && x1 < Math.max(xo, xq + 2) - k / u - 0.1) dimLine(ctx, X(x0), Y(0), X(x1), Y(0), C.w1, 'λ₀', 1);
+        }
+        flash('r', X(xo), Y(0), C.cF);
+        cyclist(ctx, X(xo), Y(0) - 0.05 * k, k, sgn() > 0 ? -1 : 1, fade);
+        text(ctx, 'Radler', X(xo), Y(0) + k * 0.9 + 10, C.cF, `700 12px ${BODY}`);
+        if (b > 0.004) {
+          ctx.globalAlpha = fade;
+          const L = Math.max(16, b * u * 1.4), dir = sgn() > 0 ? -1 : 1;
+          arrow(ctx, X(xo) + dir * (k + 4), Y(0) - 1.05 * k, dir * L, 0, C.cF, 3);
+          ctx.globalAlpha = 1;
+        }
+      } else {
+        const xb = xB(), xm = xMov(tau), [a] = runAE();
+        // branch
+        ctx.strokeStyle = C.blockedge; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(X(xb - 0.9), Y(0) - 1.05 * k); ctx.lineTo(X(xb + 0.7), Y(0) - 0.85 * k); ctx.stroke();
+        // only the part of the waves that matters: the call towards the moth, the echo back towards the bat
+        const PHI = 0.95;
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, X(xm) + 1, sy1); ctx.clip();
+        for (let n = Math.floor(tau); n > tau - 80; n--) {
+          const r = tau - n; if (r < 0.015) continue;
+          if (r - Math.abs(xb) > Rcap) break;
+          arcS(X(xb), Y(0), r * u, -PHI, PHI, C.w1, crestA(r), 2.2);
+          hit('f', (xm - xb) - r);
+        }
+        ctx.restore();
+        // echoes: crest n meets the moth at ta, which sends it back from there
+        const eL = [];
+        ctx.save(); ctx.beginPath(); ctx.rect(X(xb) - 1, 0, w, sy1); ctx.clip();
+        for (let n = Math.floor(tau); n > tau - 80; n--) {
+          const ta = (a + b * S.ts - xb + n) / (1 + b);
+          if (ta > tau) continue;
+          const r = tau - ta, c = xMov(ta);
+          if (r - Math.abs(c) > Rcap) break;
+          arcS(X(c), Y(0), r * u, Math.PI - PHI, Math.PI + PHI, C.k2, 0.95 * fade, 2.2);
+          hit('b', (c - xb) - r);
+          eL.push(c - r);
+        }
+        ctx.restore();
+        // wavelengths on the line between bat and moth: λ0 of the call nearer the bat, λ″ of the echo nearer the moth
+        if (S.show.lam) {
+          const dist = xm - xb, g0 = xb + gapU, g1 = xm - gapU;
+          const m = Math.max(gapU, dist / 3 - 0.5), n1 = Math.floor(tau - m), x1 = xb + (tau - n1), x0 = x1 - 1;
+          if (x0 > g0 - 0.1 && x1 < g1) dimLine(ctx, X(x0), Y(0), X(x1), Y(0), C.w1, 'λ₀', 1);
+          const L = eL.filter(x => x > g0 && x < g1).sort((p1, p2) => p1 - p2);
+          let best = -1, bd = 1e9;
+          for (let i = 0; i + 1 < L.length; i++) {
+            const dm = Math.abs((L[i] + L[i + 1]) / 2 - (xb + 0.72 * dist));
+            if (dm < bd && L[i + 1] - L[i] < 1.5 && L[i] > x1 + 0.2) { bd = dm; best = i; }
+          }
+          if (best >= 0 && fade > 0.5) dimLine(ctx, X(L[best]), Y(0), X(L[best + 1]), Y(0), C.k2, 'λ″', -1);
+        }
+        flash('b', X(xb), Y(0), C.k2);
+        bat(ctx, X(xb), Y(0) - 0.15 * k, k);
+        text(ctx, 'Fledermaus', X(xb), Y(0) + k * 0.75 + 10, C.ink, `700 12px ${BODY}`);
+        flash('f', X(xm), Y(0), C.w1);
+        moth(ctx, X(xm), Y(0), k * 0.9, tau * 5, fade);
+        text(ctx, 'Falter', X(xm), Y(0) + k * 0.75 + 10, C.ink, `700 12px ${BODY}`);
+        if (b > 0.004) {
+          ctx.globalAlpha = fade;
+          arrow(ctx, X(xm) - k * 0.6, Y(0) - 0.95 * k, -Math.max(16, b * u * 1.4), 0, C.cF, 3);
+          ctx.globalAlpha = 1;
+        }
+      }
+      ctx.restore();
+
+      // what arrives: the received oscillation over the last five periods of the source
+      if (stripH) {
+        const y0 = sy1 + 8, rh = (h - 6 - y0) / rows.length;
+        ctx.font = `700 12px ${BODY}`;
+        const lw = Math.max(...rows.map(r => ctx.measureText(r[0]).width)) + 28;   // the curves start right of the longest label
+        const wx0 = Math.round(clamp(Math.max(lw, w * 0.3), 120, Math.max(120, w * 0.55))), wx1 = w - 14, ppp = (wx1 - wx0) / 5;
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(10, y0 - 4); ctx.lineTo(w - 10, y0 - 4); ctx.stroke();
+        rows.forEach(([lab, val, r, col], i) => {
+          const yc = y0 + rh * (i + 0.5), amp = Math.min(rh * 0.33, 16);
+          text(ctx, lab, 14, yc - 8, col, `700 12px ${BODY}`, 'left');
+          text(ctx, val, 14, yc + 9, C.ink, `13px ${MATH}`, 'left');
+          ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(wx0, yc); ctx.lineTo(wx1, yc); ctx.stroke();
+          if (!isFinite(r) || r <= 0) { text(ctx, 'Hier kommt keine Welle an.', (wx0 + wx1) / 2, yc, C.muted, `12px ${BODY}`); return; }
+          ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath();
+          const n = Math.ceil(wx1 - wx0);
+          for (let j = 0; j <= n; j++) { const x = wx0 + j, tt = tau - (wx1 - x) / ppp, y = yc - amp * Math.sin(TAU * r * tt); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+          ctx.stroke();
+        });
+      }
+    }
+
+    /* ---------- sound: one-second tones ---------- */
+    const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
+    function tones() {
+      const p = P(), r = ratios(beta());
+      if (S.sc === 'quelle') return [p.nu, p.nu * r.vorne, p.nu * r.hinten];
+      if (S.sc === 'radler') return [p.nu, p.nu * r.radler];
+      const f = p.nu * 10;   // ultrasound in kHz, played 100 times lower
+      return [f, f * r.falter, f * r.echo];
+    }
+    $('#d-snd').innerHTML = `<button class="btn small" type="button" data-ti="all">${PLAY}Alle nacheinander anhören</button>`;
+    $('#d-h-snd').closest('section').addEventListener('click', e => {
+      const btn = e.target.closest('[data-ti]'); if (!btn || btn.disabled) return;
+      const T = tones();
+      if (btn.dataset.ti === 'all') T.filter(f => isFinite(f) && f > 0).forEach((f, i) => AU.beep(f, 0.9, i * 1.15));
+      else AU.beep(T[+btn.dataset.ti], 1);
+    });
+
+    /* ---------- panel ---------- */
+    let lastKey = '';
+    // what each receiver gets: frequency, wavelength c/ν, and a button to listen
+    function writeRcv() {
+      const p = P(), b = beta(), r = ratios(b), kHz = S.sc === 'echo', f0 = kHz ? p.nu * 1000 : p.nu;
+      const ok = f => isFinite(f) && f > 0;
+      const fN = f => kHz ? fmt(f / 1000, 2) + ' kHz' : fmt(f, S.sc === 'radler' ? 1 : 0) + ' Hz';
+      const lN = f => kHz ? fmt(CS / f * 1000, 2) + ' mm' : fmt(CS / f, 3) + ' m';
+      const row = (lab, col, f, i) => `<tr><th scope="row"${col ? ` style="color:var(--${col});font-weight:700"` : ''}>${lab}</th><td>${ok(f) ? fN(f) : '—'}</td><td>${ok(f) ? lN(f) : '—'}</td>` +
+        `<td class="pl"><button class="btn" type="button" data-ti="${i}" title="${lab}: anhören" aria-label="${lab}: anhören"${ok(f) ? '' : ' disabled'}>${PLAY}</button></td></tr>`;
+      let rows, note;
+      if (S.sc === 'quelle') {
+        rows = row('Quelle', '', f0, 0) + row('vorne', 'w2', f0 * r.vorne, 1) + row('hinten', 'drv', f0 * r.hinten, 2);
+        note = b < 1 ? `Fährt der Krankenwagen vorbei, springt der Ton um ${fmt(f0 * (r.vorne - r.hinten), 0)} Hz nach unten.`
+          : `Überschall: Vorne kommt nichts an. Machwinkel <span class="m">θ</span> = ${fmt(Math.asin(1 / b) * DEG, 1)}°.`;
+      } else if (S.sc === 'radler') {
+        rows = row('Quelle', '', f0, 0) + row('Radler', 'cF', f0 * r.radler, 1);
+        note = 'Die Wellenberge in der Luft haben weiter den Abstand <span class="m">λ<sub>0</sub></span>, wie im Bild. Beim Radler steht <span class="m">λ′ = c/ν′</span>: die Wellenlänge, die zum gehörten Ton gehört.';
+      } else {
+        rows = row('Ruf', 'w1', f0, 0) + row('beim Falter', '', f0 * r.falter, 1) + row('Echo', 'k2', f0 * r.echo, 2);
+        note = `Für ein Echo von genau 82 kHz muss sie mit ${fmt(82 / r.echo, 2)} kHz rufen, <span class="m">λ<sub>0</sub></span> = ${fmt(CS / (82000 / r.echo) * 1000, 2)} mm. Ultraschall hört man nicht: Die Knöpfe spielen 100-mal tiefer.`;
+      }
+      setHTML($('#d-num'), rows);
+      setHTML($('#d-sndNote'), (AU.ok() ? '' : 'Dieser Browser kann keinen Ton erzeugen. ') + note);
+    }
+
+    function ui(force) {
+      if (force) {
+        const p = P(), R = RANGE[S.sc], b = beta();
+        $('#d-vOut').textContent = `${fmt(p.v, R.v[2] < 1 ? 1 : 0)} m/s = ${fmt(b, 3)} c`;
+        $('#d-nuOut').textContent = `${fmt(p.nu, R.unit === 'kHz' ? 2 : 0)} ${R.unit}`;
+        $('#d-vLab').innerHTML = `${R.vLab} <span class="m">v</span>`;
+        $('#d-nuLab').innerHTML = `${R.nuLab} <span class="m">ν<sub>0</sub></span>`;
+        $('#d-parNote').innerHTML = S.sc === 'quelle' ? 'Schallgeschwindigkeit <span class="m">c</span> = 343 m/s.'
+          : S.sc === 'radler' ? 'Ein Velo fährt etwa 8 m/s, nur 2 % von <span class="m">c</span>. Langsame Bewegung ist im Bild darum schneller gezeichnet, oben rechts steht wie stark. Die Kurven unten und alle Zahlen sind echt.'
+            : 'Die Hufeisennase stellt ihren Ruf so ein, dass das Echo bei 82 kHz ankommt, wo sie am besten hört.';
+        writeRcv();
+        $$('[data-ds]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.ds === S.sc)));
+        setHTML($('#d-pre'), PRE[S.sc].map(([lab, v]) => `<button class="btn small" type="button" data-dv="${v}" aria-pressed="${p.v === v}">${lab} <span class="hz">${fmt(v, v % 1 ? 1 : 0)} m/s</span></button>`).join(''));
+        writeEq();
+      }
+      explain();
+    }
+
+    function explain() {
+      const pill = S.run ? 'Läuft' : 'Pause', ps = S.run ? 'on' : 'end';
+      const p = P(), b = beta(), r = ratios(b);
+      let title, txt;
+      if (S.sc === 'quelle') {
+        if (b < 1e-6) { title = 'Ruhende Quelle'; txt = `Die Wellenberge sind Kreise um die Quelle, vorne und hinten im gleichen Abstand <span class="m">λ<sub>0</sub></span>. Überall hört man <span class="m">ν<sub>0</sub></span> = ${fmt(p.nu, 0)} Hz.`; }
+        else if (b < 0.98) {
+          title = 'Vorne gestaucht, hinten gezogen';
+          txt = `Die Quelle fährt ihren eigenen Wellenbergen hinterher. Vorne liegen sie dichter: Man hört höher, ${fmt(p.nu * r.vorne, 0)} Hz. Hinten liegen sie weiter auseinander: Man hört tiefer, ${fmt(p.nu * r.hinten, 0)} Hz.`;
+        } else if (b <= 1.02) {
+          title = 'Schallmauer';
+          txt = 'Die Quelle ist so schnell wie ihre Welle. Vorne drängen sich alle Wellenberge zu einer einzigen, starken Front zusammen.';
+        } else {
+          title = 'Überschall: der Machkegel';
+          txt = `Die Quelle ist schneller als ihre Wellen. Vor ihr kommt nichts an. Die Wellenberge drängen sich auf einem Kegel mit <span class="m">sin θ = c/v</span>, hier <span class="m">θ</span> = ${fmt(Math.asin(1 / b) * DEG, 1)}°. Wo er vorbeikommt, knallt es.`;
+        }
+      } else if (S.sc === 'radler') {
+        const hin = sgn() > 0;
+        if (b < 1e-6) { title = 'Der Radler steht still'; txt = `Er hört die Frequenz der Quelle, <span class="m">ν<sub>0</sub></span> = ${fmt(p.nu, 0)} Hz.`; }
+        else {
+          title = hin ? 'Der Radler fährt den Wellen entgegen' : 'Der Radler fährt den Wellen davon';
+          txt = `Die Quelle ruht, die Wellenberge haben überall den Abstand <span class="m">λ<sub>0</sub></span>. Der Radler trifft aber pro Sekunde ${hin ? 'mehr' : 'weniger'} davon und hört ${isFinite(r.radler) ? fmt(p.nu * r.radler, 1) + ' Hz' : 'nichts'} statt ${fmt(p.nu, 0)} Hz. Bei jedem Wellenberg leuchtet er kurz auf.`;
+        }
+      } else {
+        title = 'Echo: zweimal Doppler';
+        txt = `Die Fledermaus ruft mit ${fmt(p.nu, 2)} kHz (blau). Der Falter fliegt ihr entgegen und hört darum höher, ${fmt(p.nu * r.falter, 2)} kHz. Sein Echo (orange) schickt er als bewegte Quelle zurück: Bei der Fledermaus kommen ${fmt(p.nu * r.echo, 2)} kHz an.` +
+          (Math.abs(p.nu * r.echo - 82) < 0.01 ? ' Genau die 82 kHz aus der Aufgabe.' : '');
+      }
+      const key = pill + title + txt;
+      if (key === lastKey) return;
+      lastKey = key;
+      const pe = $('#d-pill'); pe.textContent = pill; pe.dataset.state = ps;
+      $('#d-eTitle').textContent = title; $('#d-eText').innerHTML = txt;
+    }
+
+    // only the formulas for the situation shown
+    function writeEq() {
+      const card = (title, tag, body) => `<div class="case on"><h4>${title} <span class="tag">${tag}</span></h4>${body}</div>`;
+      const h = S.sc === 'quelle'
+        ? card('Quelle bewegt sich', 'Krankenwagen',
+          '<p>Vorne: Welle wird „gestaucht“</p>' + eqs(['λ′ = λ<sub>0</sub> (1 − v/c)'], ['ν′ = ν<sub>0</sub> / (1 − v/c)']) +
+          '<p>Hinten: Welle wird „gezogen“</p>' + eqs(['λ′ = λ<sub>0</sub> (1 + v/c)'], ['ν′ = ν<sub>0</sub> / (1 + v/c)']))
+        : S.sc === 'radler'
+          ? card('Beobachter bewegt sich', 'Radler',
+            '<p>Auf die Quelle zu:</p>' + eqs(['ν′ = ν<sub>0</sub> (1 + v/c)'], ['λ′ = λ<sub>0</sub> / (1 + v/c)']) +
+            '<p>Von der Quelle weg:</p>' + eqs(['ν′ = ν<sub>0</sub> (1 − v/c)'], ['λ′ = λ<sub>0</sub> / (1 − v/c)']))
+          : card('Echo', 'Fledermaus und Falter',
+            '<p>Der Falter empfängt als bewegter Beobachter und sendet als bewegte Quelle zurück:</p>' +
+            eqs(['ν′ = ν<sub>0</sub> (1 + v/c)'], ['ν″ = ν′ / (1 − v/c)']) + eqs(['ν″ = ν<sub>0</sub> (1 + v/c) / (1 − v/c)']));
+      setHTML($('#d-eq'), h + '<p class="note"><span class="m">c</span>: Schallgeschwindigkeit, <span class="m">v</span>: Geschwindigkeit gegenüber der Luft. Die Formeln gelten auf der Linie, auf der sich Quelle und Beobachter annähern oder entfernen. Die beiden anderen Fälle: oben unter „Wer bewegt sich?“ umschalten.</p>');
+    }
+
+    function writeTheory() {
+      const h = `<section class="group" style="border-top:0;padding-top:0" aria-labelledby="d-h-d1"><h3 id="d-h-d1">Woher die Formeln kommen</h3>` +
+        stepBox(1, `<p><b>Ruhende Quelle.</b> Alle <span class="m">T<sub>0</sub> = 1/ν<sub>0</sub></span> sendet die Quelle einen Wellenberg aus. Bis zum nächsten ist er um <span class="m">c T<sub>0</sub></span> weitergelaufen:</p>${eqn('λ<sub>0</sub> = c T<sub>0</sub> = c / ν<sub>0</sub>')}`) +
+        stepBox(2, `<p><b>Bewegte Quelle.</b> Während einer Periode läuft der letzte Wellenberg <span class="m">c T<sub>0</sub></span> nach vorne, die Quelle fährt ihm <span class="m">v T<sub>0</sub></span> hinterher. Der nächste Berg startet also näher dran:</p>${eqn('λ′ = (c − v) T<sub>0</sub> = λ<sub>0</sub> (1 − v/c)', 'vorne')}<p>Die Welle läuft weiter mit <span class="m">c</span>, also hört man vorne <span class="m">ν′ = c/λ′ = ν<sub>0</sub>/(1 − v/c)</span>. Hinten ist der Abstand <span class="m">(c + v) T<sub>0</sub></span>.</p>`) +
+        stepBox(3, `<p><b>Bewegter Beobachter.</b> Jetzt ruht die Quelle, das Muster der Wellenberge steht fest. Der Radler fährt mit <span class="m">v</span> hinein, die Berge kommen ihm also mit <span class="m">c + v</span> entgegen:</p>${eqn('ν′ = (c + v) / λ<sub>0</sub> = ν<sub>0</sub> (1 + v/c)')}<p>Fährt er weg, kommen sie nur mit <span class="m">c − v</span> nach.</p>`) +
+        stepBox(4, `<p><b>Nicht symmetrisch.</b> Bei <span class="m">v = c/2</span> hört man vor einer bewegten Quelle <span class="m">2ν<sub>0</sub></span>, ein bewegter Beobachter hört nur <span class="m">1.5 ν<sub>0</sub></span>. Schall braucht ein Medium, die Luft. Es zählt, wer sich gegenüber der Luft bewegt. Für kleine <span class="m">v</span> geben beide Formeln fast dasselbe, <span class="m">ν′ ≈ ν<sub>0</sub>(1 + v/c)</span>.</p>`) +
+        stepBox(5, `<p><b>Echo und Doppler-Sonographie.</b> Beim Echo wirkt der Effekt zweimal: Der Reflektor ist erst bewegter Beobachter, dann bewegte Quelle.</p>${eqn('ν″ = ν<sub>0</sub> (1 + v/c)/(1 − v/c) ≈ ν<sub>0</sub> (1 + 2v/c)', 'für v ≪ c')}<p>So misst der Ultraschall die Geschwindigkeit des Blutes. Mit <span class="m">ν<sub>0</sub></span> = 5 MHz, <span class="m">c</span> = 1540 m/s im Gewebe und <span class="m">v</span> = 0.5 m/s ist die Verschiebung <span class="m">2ν<sub>0</sub> v/c</span> ≈ 3.2 kHz. Das Gerät überlagert gesendeten und empfangenen Schall, die Schwebung von Seite 1 macht diese 3.2 kHz hörbar.</p>`) +
+        stepBox(6, `<p><b>Überschall.</b> Ist <span class="m">v > c</span>, fährt die Quelle aus ihren eigenen Kreisen heraus. Alle Kreise berühren zwei Geraden durch die Quelle, den Machkegel:</p>${eqn('sin θ = c / v')}<p>Auf dem Kegel kommen viele Wellenberge gleichzeitig an: der Überschallknall.</p>`) +
+        '</section>';
+      $('#d-dglBox').innerHTML = h;
+    }
+
+    function writeTry() {
+      const T = [
+        ['Aufgabe 1 (Folie): Die Fledermaus hängt an einem Ast, ein Falter fliegt mit 5 m/s auf sie zu. Mit welcher Frequenz muss sie rufen, damit das Echo mit 82 kHz ankommt?', 'Echo-Formel nach <span class="m">ν<sub>0</sub></span> auflösen: <span class="m">ν<sub>0</sub> = ν″ (1 − v/c)/(1 + v/c)</span> = 82 kHz · (1 − 0.0146)/(1 + 0.0146) ≈ 79.6 kHz. Wähle „Echo“ und „Aufgabe: Falter“: Das Echo kommt mit 82.00 kHz an.'],
+        ['Aufgabe 2: Wie lang ist die Schallwelle, die sie ausstösst?', '<span class="m">λ<sub>0</sub> = c/ν<sub>0</sub></span> = 343 m/s / 79’600 Hz ≈ 4.3 mm. Siehe Messwerte.'],
+        ['Warum ruft die Fledermaus nicht einfach mit 82 kHz?', 'Ihr Gehör ist bei 82 kHz am empfindlichsten. Ihr eigener, sehr lauter Ruf liegt mit 79.6 kHz daneben. So stört er das schwache Echo weniger.'],
+        ['Ein Krankenwagen fährt mit 30 m/s, die Sirene hat 700 Hz. Was hört man vor und hinter ihm?', 'Vorne <span class="m">700 Hz / (1 − 30/343)</span> ≈ 767 Hz, hinten <span class="m">700 Hz / (1 + 30/343)</span> ≈ 644 Hz. Beim Vorbeifahren sinkt der Ton um etwa 123 Hz, das sind rund drei Halbtöne. Spiele „Nacheinander“ ab.'],
+        ['Ist es egal, ob sich die Quelle oder der Beobachter bewegt? Probiere „Halbe Schallgeschwindigkeit“.', 'Nein. Quelle mit <span class="m">c/2</span>: vorne <span class="m">2 ν<sub>0</sub></span>. Radler mit <span class="m">c/2</span> auf die Quelle zu: <span class="m">1.5 ν<sub>0</sub></span>. Es kommt darauf an, wer sich gegenüber der Luft bewegt.'],
+        ['„Überschall“: Was hört der Beobachter vorne, bevor das Flugzeug vorbei ist?', 'Nichts. Die Wellen kommen nicht vor die Quelle. Erst wenn der Machkegel ihn erreicht, kommen viele Wellenberge auf einmal an: ein Knall. Danach hört er den Motor, aber tief.'],
+        ['Wie kann die Fledermaus einen Falter von einem Blatt im Wind unterscheiden? Und was tut der Falter dagegen?', 'Die schlagenden Flügel bewegen sich mal zur Fledermaus hin, mal weg. Ein Teil des Echos schwankt darum schnell in der Tonhöhe. Ein Blatt gibt einen gleichmässigen Ton. Hört der Falter die Rufe, klappt er die Flügel ein und wirft nur noch eine konstante Frequenz zurück.'],
+        ['Doppler-Sonographie: Blut fliesst mit 0.5 m/s auf den Schallkopf zu, <span class="m">ν<sub>0</sub></span> = 5 MHz, <span class="m">c</span> = 1540 m/s. Wie gross ist die Verschiebung?', '<span class="m">Δν ≈ 2 ν<sub>0</sub> v/c</span> = 2 · 5 MHz · 0.5/1540 ≈ 3.2 kHz. Der Faktor 2 kommt vom Echo: Das Blut empfängt und sendet. Steht der Schallkopf schräg, zählt nur der Anteil <span class="m">v cos θ</span> in Richtung des Strahls.'],
+      ];
+      $('#d-try').innerHTML = detailsList(T);
+      $('#d-foot').innerHTML = 'Von oben gesehen: Jeder Kreis ist ein Wellenberg. Er wächst mit der Schallgeschwindigkeit <span class="m">c</span> = 343 m/s (Luft, 20 °C) um den Ort, an dem die Quelle war, als sie ihn aussandte. Beim Echo sind nur die Wellen zum Falter hin und zurück gezeichnet. Das Bild läuft langsamer als der echte Ton: Eine Periode dauert im Bild 0.8 s, die Verhältnisse <span class="m">v/c</span> und <span class="m">ν′/ν<sub>0</sub></span> stimmen. Unten ist die Schwingung gezeichnet, die bei den Beobachtern ankommt, über die letzten fünf Perioden der Quelle, mit den echten Frequenzen. Langsame Bewegung ist im Bild schneller gezeichnet, höchstens 10-fach und höchstens bis 0.3 <span class="m">c</span>.';
+    }
+
+    /* ---------- inputs ---------- */
+    function syncCtrls() {
+      const p = P(), R = RANGE[S.sc], vEl = $('#d-v'), nEl = $('#d-nu');
+      [vEl.min, vEl.max, vEl.step] = R.v; [nEl.min, nEl.max, nEl.step] = R.nu;
+      vEl.value = p.v; nEl.value = p.nu;
+      $('#d-dirRow').hidden = S.sc !== 'radler';
+      $$('input[name="d-dir"]').forEach(r => { r.checked = r.value === (SC.radler.dir); });
+      $('#d-ex').checked = p.ex;
+    }
+    function changed() { S.dirty = true; ui(true); }
+    $$('[data-ds]').forEach(btn => btn.addEventListener('click', () => { S.sc = btn.dataset.ds; S.ts = S.tau; syncCtrls(); changed(); }));
+    $('#d-pre').addEventListener('click', e => {
+      const btn = e.target.closest('[data-dv]'); if (!btn) return;
+      keepRun(() => { P().v = +btn.dataset.dv; });
+      S.ts = S.tau; $('#d-v').value = P().v;
+      S.run = !REDUCED; syncPlay('d'); changed();
+    });
+    $('#d-v').addEventListener('input', e => { keepRun(() => { P().v = +e.target.value; }); changed(); });
+    $('#d-nu').addEventListener('input', e => { P().nu = +e.target.value; changed(); });
+    $$('input[name="d-dir"]').forEach(r => r.addEventListener('change', () => { SC.radler.dir = r.value; S.ts = S.tau; changed(); }));
+    $('#d-ex').addEventListener('change', e => { keepRun(() => { P().ex = e.target.checked; }); changed(); });
+    [['d-lam', 'lam'], ['d-strip', 'strip']].forEach(([id, k]) => $('#' + id).addEventListener('change', e => { S.show[k] = e.target.checked; S.dirty = true; }));
+    $$('input[name="d-tempo"]').forEach(r => r.addEventListener('change', () => { S.tempo = +r.value; }));
+
+    writeTry(); writeTheory(); syncCtrls();
+    return { S, draw, step, ui, reset, init: () => ui(true) };
+  })();
+  /* =====================================================================
+     Seiten, Steuerung, Vollbild, QR-Code
+     ===================================================================== */
+  const HASH = { schwebung: 's', beugung: 'b', doppler: 'd' }, NAME = { s: 'schwebung', b: 'beugung', d: 'doppler' };
+  const HEAD = {
+    s: ['Schwebung', 'Zwei Schwingungen mit fast gleicher Frequenz überlagern sich. Mal sind sie im Takt, mal gegeneinander: Die Summe wird periodisch laut und leise. Wie oft das passiert, gibt die Differenz der beiden Frequenzen an.'],
+    b: ['Beugung', 'Eine ebene Welle trifft auf eine Wand mit einem oder zwei Spalten. Jeder Punkt im Spalt ist Ausgangspunkt einer Kreiswelle (Huygens). Hinter der Wand überlagern sie sich zu hellen und dunklen Richtungen.'],
+    d: ['Dopplereffekt', 'Bewegen sich Quelle oder Beobachter, ändert sich die gehörte Frequenz: Der Krankenwagen klingt beim Heranfahren höher, beim Wegfahren tiefer. Die Fledermaus nutzt den Effekt im Echo.'],
+  };
+  const qr = $('#qr'), qrUrl = $('#qrUrl');
+  let cur = 's', last = performance.now(), lastUI = 0;
+  function show(k) {
+    if (!PG[k]) k = 's';
+    for (const [j, q] of Object.entries(PG)) if (j !== k && q.leave) q.leave();
+    cur = k;
+    $$('main.layout').forEach(m => { m.hidden = m.dataset.pg !== k; });
+    $$('.pages a').forEach(a => { if (a.dataset.page === k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('#h1').textContent = HEAD[k][0]; $('#lead').textContent = HEAD[k][1];
+    exitFs();
+    PG[k].S.dirty = true; PG[k].ui(true); resetSteady();
+    last = performance.now();
+    if (!qr.hidden) renderQR();
+  }
+  const route = () => show(HASH[location.hash.slice(1)] || 's');
+  addEventListener('hashchange', route);
+  $$('.pages a').forEach(a => a.addEventListener('click', () => show(a.dataset.page)));
+
+  $$('.frames[role="tablist"]').forEach(fr => fr.addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]'); if (!b) return;
+    fr.querySelectorAll('[data-tab]').forEach(x => { const on = x === b; x.setAttribute('aria-selected', String(on)); $('#' + x.dataset.tab).hidden = !on; });
+  }));
+  $$('.playBtn').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.p, p = PG[k];
+    if (!p.S.run && p.onPlay) p.onPlay();
+    p.S.run = !p.S.run; syncPlay(k); p.S.dirty = true; p.ui(false);
+  }));
+  $$('.resetBtn').forEach(b => b.addEventListener('click', () => PG[b.dataset.p].reset()));
+
+  /* ---------- full screen ---------- */
+  let fsWrap = null;
+
+  // Two side panels in full screen. They hold the page's own control sections, moved over while full screen lasts
+  // and put back afterwards, so every setting stays in step with the page.
+  const FSP = {
+    s: { show: ['s-h-show'], set: ['s-h-pre', 's-h-1', 's-h-2', 's-h-time', 's-h-snd'] },
+    b: { show: ['b-h-show'], set: ['b-h-scene', 'b-h-par', 'b-h-ord'] },
+    d: { show: ['d-h-show'], set: ['d-h-scene', 'd-h-par', 'd-h-snd'] },
+  };
+  const FSP_NAME = { show: 'Anzeige', set: 'Einstellungen' };
+  const FSP_ICON = {
+    show: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    set: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+  };
+  const moved = [];   // [section, placeholder]
+  for (const wrap of $$('.stagewrap')) {
+    const vb = wrap.querySelector('.viewbtns'), side = document.createElement('div');
+    side.className = 'fsside'; side.hidden = true;
+    side.setAttribute('role', 'region'); side.setAttribute('aria-label', 'Anzeige und Einstellungen');
+    for (const p of ['show', 'set']) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tbtn fspBtn'; b.dataset.fsp = p; b.hidden = true;
+      b.setAttribute('aria-pressed', 'false'); b.title = FSP_NAME[p] + ' ein- oder ausblenden';
+      b.innerHTML = FSP_ICON[p] + `<span class="tl">${FSP_NAME[p]}</span>`;
+      vb.insertBefore(b, vb.querySelector('.fullBtn'));
+      const box = document.createElement('div');
+      box.className = 'fsp'; box.dataset.fsp = p; box.hidden = true;
+      box.innerHTML = `<h2>${FSP_NAME[p]}</h2>`;
+      side.appendChild(box);
+      b.addEventListener('click', () => togglePanel(wrap, p));
+    }
+    wrap.appendChild(side);
+  }
+  function togglePanel(wrap, p) {
+    const k = wrap.closest('[data-pg]').dataset.pg;
+    if (!wrap.dataset.fspIn) {   // first panel opened in this full screen: move the sections over
+      for (const q of ['show', 'set']) {
+        const box = wrap.querySelector(`.fsp[data-fsp="${q}"]`);
+        for (const id of FSP[k][q]) {
+          const sec = $('#' + id).closest('section'), ph = document.createComment('panel');
+          sec.before(ph); box.appendChild(sec); moved.push([sec, ph]);
+        }
+      }
+      wrap.dataset.fspIn = '1';
+    }
+    const b = wrap.querySelector(`.fspBtn[data-fsp="${p}"]`), on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    wrap.querySelector(`.fsp[data-fsp="${p}"]`).hidden = !on;
+    const any = wrap.querySelectorAll('.fspBtn[aria-pressed="true"]').length > 0;
+    wrap.querySelector('.fsside').hidden = !any;
+    wrap.classList.toggle('side', any);
+    PG[k].S.dirty = true;
+  }
+  function restorePanels() {
+    for (const [sec, ph] of moved) ph.replaceWith(sec);
+    moved.length = 0;
+    for (const wrap of $$('.stagewrap')) {
+      delete wrap.dataset.fspIn; wrap.classList.remove('side');
+      wrap.querySelector('.fsside').hidden = true;
+      wrap.querySelectorAll('.fsp').forEach(x => { x.hidden = true; });
+      wrap.querySelectorAll('.fspBtn').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    }
+  }
+
+  function setFsIcons() {
+    $$('.fullBtn').forEach(b => {
+      const on = !!fsWrap && b.closest('.stagewrap') === fsWrap;
+      b.querySelector('.i-full').toggleAttribute('hidden', on); b.querySelector('.i-exit').toggleAttribute('hidden', !on);
+      b.title = on ? 'Vollbild beenden' : 'Vollbild'; b.setAttribute('aria-label', b.title);
+    });
+    // the panel buttons only once full screen is really on (the request may still be pending, or refused)
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    const active = !!fsWrap && (fsEl === fsWrap || fsWrap.classList.contains('fs'));
+    $$('.stagewrap').forEach(wr => wr.classList.toggle('fsOn', active && wr === fsWrap));
+    $$('.fspBtn').forEach(b => { b.hidden = !active || b.closest('.stagewrap') !== fsWrap; });
+    if (!fsWrap) restorePanels();
+    document.body.classList.toggle('fs-open', !!fsWrap && fsWrap.classList.contains('fs'));
+    if (PG[cur]) PG[cur].S.dirty = true;
+  }
+  function exitFs() {
+    if (!fsWrap) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    fsWrap.classList.remove('fs'); fsWrap = null; setFsIcons();
+  }
+  $$('.fullBtn').forEach(btn => btn.addEventListener('click', () => {
+    const wrap = btn.closest('.stagewrap');
+    if (fsWrap) { exitFs(); return; }
+    fsWrap = wrap;
+    const req = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    const fallback = () => { wrap.classList.add('fs'); setFsIcons(); };
+    if (req) { try { const r = req.call(wrap); if (r && r.catch) r.catch(fallback); } catch (e) { fallback(); } } else fallback();
+    setFsIcons();
+  }));
+  const fsChange = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement && fsWrap && !fsWrap.classList.contains('fs')) fsWrap = null; setFsIcons(); };
+  document.addEventListener('fullscreenchange', fsChange); document.addEventListener('webkitfullscreenchange', fsChange);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && fsWrap && fsWrap.classList.contains('fs')) exitFs(); });
+
+  /* ---------- the explanation boxes only grow, so nothing below them jumps ---------- */
+  const steady = new Map();
+  function resetSteady() { for (const el of $$('.explain')) { el.style.minHeight = ''; steady.set(el, 0); } }
+  const mo = new MutationObserver(list => {
+    for (const m of list) {
+      const el = (m.target.closest ? m.target : m.target.parentElement).closest('.explain');
+      if (!el) continue;
+      const hh = el.offsetHeight;
+      if (hh > (steady.get(el) || 0)) { steady.set(el, hh); el.style.minHeight = hh + 'px'; }
+    }
+  });
+  $$('.explain').forEach(el => mo.observe(el, { childList: true, subtree: true, characterData: true }));
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; resetSteady(); } });
+
+  /* ---------- QR code: opens the same page on a phone ---------- */
+  let qrOpener = null;
+  function defaultUrl() {
+    let framed = true;
+    try { framed = window.top !== window.self; } catch (e) { /* cross-origin frame */ }
+    if (!framed && /^https?:$/.test(location.protocol)) return location.href.split('#')[0];
+    try { const v = localStorage.getItem('uebung13-qr-url'); if (v) return v; } catch (e) { /* storage blocked */ }
+    return SHARE_URL;
+  }
+  function renderQR() {
+    const box = $('#qrCode'), base = qrUrl.value.trim().split('#')[0], url = base ? base + '#' + NAME[cur] : '';
+    box.textContent = '';
+    $('#qrUrlText').textContent = url;
+    const msg = t => { const p = document.createElement('p'); p.textContent = t; box.append(p); };
+    if (!url) { msg('Gib unten die Adresse ein, unter der diese Seite erreichbar ist.'); return; }
+    if (typeof qrcode !== 'function') { msg('Der QR-Generator konnte nicht geladen werden. Prüfe die Internetverbindung und öffne das Fenster erneut.'); return; }
+    let q;
+    try { q = qrcode(0, 'M'); q.addData(url); q.make(); } catch (e) { msg('Diese Adresse ist zu lang für einen QR-Code.'); return; }
+    const n = q.getModuleCount(), quiet = 3, cells = n + 2 * quiet, px = Math.max(4, Math.floor(720 / cells));
+    const c = document.createElement('canvas');
+    c.width = c.height = cells * px;
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'QR-Code für ' + url);
+    const g = c.getContext('2d'), cs = getComputedStyle(document.documentElement);
+    g.fillStyle = cs.getPropertyValue('--qr-bg').trim(); g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = cs.getPropertyValue('--qr-ink').trim();
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + quiet) * px, (r + quiet) * px, px, px);
+    box.append(c);
+  }
+  function openQR() {
+    qrOpener = document.activeElement;
+    if (!qrUrl.value) qrUrl.value = defaultUrl();
+    qr.hidden = false; renderQR();
+    if (typeof qrcode !== 'function') setTimeout(renderQR, 1200);
+    $('#qrClose').focus();
+  }
+  function closeQR() { qr.hidden = true; if (qrOpener) qrOpener.focus(); }
+  $('#qrBtn').addEventListener('click', openQR);
+  $('#qrClose').addEventListener('click', closeQR);
+  qr.addEventListener('click', e => { if (e.target === qr) closeQR(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !qr.hidden) closeQR(); });
+  qrUrl.addEventListener('input', () => { renderQR(); try { localStorage.setItem('uebung13-qr-url', qrUrl.value.trim()); } catch (e) { /* storage blocked */ } });
+
+  /* ---------- start ---------- */
+  readColors();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);
+  new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+  const allDirty = () => { for (const p of Object.values(PG)) p.S.dirty = true; };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(allDirty);
+  const ro = new ResizeObserver(allDirty);
+  ro.observe(document.body); $$('canvas.c3, .v3').forEach(c => ro.observe(c));
+  for (const k of Object.keys(PG)) { if (REDUCED) PG[k].S.run = false; PG[k].init(); syncPlay(k); }
+  route();
+
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const p = PG[cur];
+    if (p.tick) p.tick(dt);
+    if (p.S.run) p.step(dt * p.S.tempo);
+    if (p.S.dirty) { p.draw(); p.S.dirty = false; }
+    if (now - lastUI > 120) { p.ui(false); lastUI = now; }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
